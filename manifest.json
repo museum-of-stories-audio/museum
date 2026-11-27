@@ -1,0 +1,27 @@
+{
+ "name": "متحف الكتابة",
+ "short_name": "متحف الكتابة",
+ "description": "قصص ومذكرات وروايات محمد عاشور عبدالعاطي",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0d0d0d",
+ "theme_color": "#0d0d0d",
+ "icons": [
+  {
+   "src": "icon-192.svg",
+   "sizes": "192x192",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.svg",
+   "sizes": "512x512",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
