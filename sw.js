@@ -1,5 +1,5 @@
-var V='wm-v10',SHELL=['./','index.html','style.css','config.js','app.js','content.json','manifest.json','seal.svg','icon-192.svg'];
-self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}))});
+var V='wm-v11',SHELL=['./','index.html','style.css','config.js','app.js','content.json','manifest.json','seal.svg','icon-192.svg'];
+self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL.map(function(u){return new Request(u,{cache:'reload'})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!=V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!='GET')return;var u=new URL(r.url);
 if(u.origin!=location.origin)return; /* audio and Supabase go straight to the network */
