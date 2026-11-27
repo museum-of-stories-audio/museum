@@ -56,3 +56,7 @@ drop policy if exists "subfiles delete own" on storage.objects;
 create policy "subfiles read" on storage.objects for select to anon, authenticated using (bucket_id = 'submissions');
 create policy "subfiles insert own" on storage.objects for insert to authenticated with check (bucket_id = 'submissions' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "subfiles delete own" on storage.objects for delete to authenticated using (bucket_id = 'submissions' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin()));
+
+-- صلاحيات الجداول (لازم مع RLS)
+grant select on public.submissions to anon, authenticated;
+grant insert, update, delete on public.submissions to authenticated;
