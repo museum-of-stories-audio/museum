@@ -90,3 +90,10 @@ input[type=search],input[type=text],input[type=password],input[type=email],texta
 .cmt.rep{margin-right:10px}
 .ddm{right:auto;left:50%;transform:translateX(-50%)}
 }
+/* authors */
+.acov{height:140px;border-radius:12px;background:linear-gradient(135deg,#3a2f10,#0d0d0d);background-size:cover;background-position:center;border:1px solid var(--ln)}
+.ahead{text-align:center;margin-top:-48px;padding:0 8px}
+.aav{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);background:var(--card);display:block;margin:0 auto 6px}
+.aav.ini{display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--gold);font-weight:900}
+.ahead h1{margin:4px 0;color:var(--gold);font-size:26px}.abio{max-width:560px;margin:8px auto;line-height:1.9;white-space:pre-wrap}
+.box label{display:block;margin-top:8px;color:var(--mut);font-size:14px}
