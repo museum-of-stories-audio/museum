@@ -59,3 +59,6 @@ body.light textarea,body.sepia textarea{background:#fff}
 .chk{display:block;margin:8px 0}.chk input{width:auto;margin:0 0 0 6px}
 footer a{color:var(--gold);margin:0 6px}
 .av{border-radius:50%;object-fit:cover;vertical-align:middle;border:1px solid var(--gold)}
+.rx{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px;margin:14px 0}.rxs{color:var(--mut);font-size:14px;margin-bottom:8px}.rxt{font-size:16px}
+.rxb{display:flex;gap:6px;flex-wrap:wrap}.rxk{display:flex;flex-direction:column;align-items:center;background:none;border:1px solid var(--ln);border-radius:12px;padding:6px 10px;color:var(--mut);font:inherit;cursor:pointer;min-width:58px}.rxk span{font-size:22px}.rxk small{font-size:11px}.rxk.on{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.12)}
+.cmt.rep{margin-right:18px;border-right:2px solid var(--gold)}.ca button.on{color:var(--gold);border-color:var(--gold)}.rpbox textarea{width:100%}
