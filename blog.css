@@ -590,3 +590,8 @@ main#app{padding:0;max-width:none}
 .topbar .menu.wmam{display:flex!important}
 .post-outer>a:first-child{margin-inline:0!important}
 .pt-index .post-outer>a:first-child,.pt-static_page .post-outer>a:first-child{display:block}
+.topbar{z-index:500}
+.topbar .wmam-p{inset-inline-start:auto;right:auto;left:50%;transform:translateX(-50%);width:min(92vw,370px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.pt-archive main h2,.pt-archive #app>h2{color:var(--lime)}
