@@ -99,3 +99,17 @@ input[type=search],input[type=text],input[type=password],input[type=email],texta
 .box label{display:block;margin-top:8px;color:var(--mut);font-size:14px}
 #flk{margin-top:6px}#flk a{display:inline-block;padding:6px 10px;color:var(--gold)}
 .box select.chip{min-height:42px}
+
+#mbtn{font-size:20px}
+#mov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90}
+#drw{position:fixed;top:0;right:0;bottom:0;width:78vw;max-width:320px;background:var(--card);border-left:1px solid var(--gold);z-index:91;transform:translateX(105%);transition:transform .2s;overflow-y:auto;padding:16px 0}
+.mopen #mov{display:block}.mopen #drw{transform:none}
+#drw .dh{display:flex;justify-content:space-between;align-items:center;padding:0 20px 14px;color:var(--gold);font-size:18px}
+#drw .dh button{background:none;border:0;color:var(--tx,inherit);font-size:20px;cursor:pointer;min-height:40px;min-width:40px}
+#drw a,#drw .da{display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;padding:12px 20px;min-height:46px;color:inherit;text-decoration:none;background:none;border:0;font:inherit;text-align:right;cursor:pointer}
+#drw .da{color:var(--gold);font-weight:700}
+#drw .da span{transition:transform .2s}#drw .da.on span{transform:rotate(180deg)}
+#drw .dsub{display:none;background:rgba(212,175,55,.06)}#drw .dsub.open{display:block}
+#drw .dsub a{padding-right:34px;font-size:15px}
+#drw .dsub a.gh{color:var(--gold);font-weight:700;padding-right:26px;background:rgba(212,175,55,.08);min-height:42px}
+#drw .dsub a{padding-right:40px;min-height:40px;font-size:14px;line-height:1.5}
