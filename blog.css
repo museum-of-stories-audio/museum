@@ -587,3 +587,6 @@ main#app{padding:0;max-width:none}
 @media(max-width:640px){.pt-item .post-outer{padding:22px 16px}.topbar .wrap{justify-content:space-between}}
 .share button{background:#161616}
 .rcard a.rgo{text-decoration:none}
+.topbar .menu.wmam{display:flex!important}
+.post-outer>a:first-child{margin-inline:0!important}
+.pt-index .post-outer>a:first-child,.pt-static_page .post-outer>a:first-child{display:block}
