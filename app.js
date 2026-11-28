@@ -234,7 +234,7 @@ function ud(){var u=cur()||'guest';var d=J('wm_data_'+u,null);if(!d)d={fav:[],pr
 function sd(d){S('wm_data_'+(cur()||'guest'),d)}
 function need(){return true}
 function social(){var el=document.getElementById('soc');if(el)el.innerHTML=''}
-function updNav(){var m=document.getElementById('meLink');if(m)m.style.display='none';var b=document.getElementById('bell');if(b)b.hidden=true}
+function updNav(){var m=document.getElementById('meLink');if(m)m.style.display='none';var b=document.getElementById('bell');if(b){b.hidden=true;b.style.display='none'}}
 function footLinks(){var f=document.getElementById('flk');if(!f){var ft=document.querySelector('footer');if(!ft)return;f=document.createElement('div');f.id='flk';ft.appendChild(f)}f.innerHTML='<a href="#/studio">إدارة</a>'}
 function PG(){return LS.getItem('wm_pg')!='0'}
 function arn(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
