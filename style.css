@@ -113,3 +113,18 @@ input[type=search],input[type=text],input[type=password],input[type=email],texta
 #drw .dsub a{padding-right:34px;font-size:15px}
 #drw .dsub a.gh{color:var(--gold);font-weight:700;padding-right:26px;background:rgba(212,175,55,.08);min-height:42px}
 #drw .dsub a{padding-right:40px;min-height:40px;font-size:14px;line-height:1.5}
+
+.feed{max-width:620px;margin:0 auto}
+.fhero{display:flex;align-items:center;gap:12px;margin:6px 0 10px}.fhero img{width:54px;height:54px}.fhero h1{margin:0;font-size:22px;color:var(--gold)}.fhero p{margin:0;color:var(--mut);font-size:14px}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.fchips .chip{white-space:nowrap;text-decoration:none;flex:none}
+.fcont{background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px}.fcont a{color:var(--gold)}
+.fc{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:16px}
+.fh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.fh img,.fi0{width:42px;height:42px;border-radius:50%;flex:none}.fi0{display:flex;align-items:center;justify-content:center;background:var(--bg);border:2px solid var(--gold);color:var(--gold);font-weight:700}
+.fh small{display:block;color:var(--mut);font-size:12px}.fan{color:var(--tx);font-weight:700;text-decoration:none}
+.ft{display:block;color:var(--gold);font-size:19px;font-weight:700;text-decoration:none;margin:2px 0 6px;line-height:1.5}
+.fx{color:var(--tx);opacity:.88;font-size:15px;line-height:1.9;margin-bottom:8px}
+.fcv{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:10px;border:1px solid var(--ln)}
+.fc audio{width:100%;margin-top:10px}.fa{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.fa .btn{padding:7px 22px}
+#pgw{margin:10px 0}.pgv{overflow:hidden;width:100%;border:1px solid var(--ln);border-radius:12px;background:var(--card)}
+.pgi{column-gap:0;column-fill:auto;transition:transform .25s ease}.pgi p{padding:0 18px;margin:0 0 12px;break-inside:auto}
+.pgc{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.pgc b{color:var(--gold);font-size:16px}.pgc .chip{min-width:96px;justify-content:center}.pgc .chip:disabled{opacity:.35}
