@@ -622,3 +622,15 @@ main#app{padding:0;max-width:none}
 .cp-i{font-size:24px}
 .cp-rb{flex:none;background:#1d1a10;border:1px solid #d4af37;color:#f3d77a;border-radius:999px;padding:7px 14px;font:600 13px Cairo,sans-serif;cursor:pointer}.cp-rd{border-color:#7a6a3a;color:#a99f78}
 .cp-rec{cursor:default}
+body.apponly .topbar .brand,body.apponly .topbar .menu.wmam,body.apponly #wmdice{display:none!important}
+body.apponly .topbar .wrap{display:block}
+#aoh{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 0}
+.ao-brand{flex:1;text-align:center;color:#f3d77a;font:900 22px Cairo,sans-serif;text-decoration:none}
+.ao-b{min-width:92px;text-align:center;font:700 13px Cairo,sans-serif}
+a.ao-add,button.ao-out{background:#1d1a10;border:1px solid #d4af37;color:#f3d77a;border-radius:999px;padding:7px 10px;cursor:pointer;text-decoration:none}
+body.apponly .ca a{display:none}
+.ao-pubs{display:grid;gap:10px;max-width:520px;margin:0 auto 16px}
+.ao-pub{display:flex;align-items:center;gap:12px;background:#121212;border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:12px}
+.ao-pub b{flex:1;color:#fff}.ao-pub small{color:#a99f78}
+.ao-pub .cp-av{width:44px;height:44px;font-size:18px}
+.ao-card .cp-av{display:flex}
