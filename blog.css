@@ -641,3 +641,5 @@ body.apponly .ca a{display:none}
 .ao-t span{font-size:26px}.ao-t b{color:#f3d77a;font:700 17px Cairo,sans-serif}.ao-t small{color:#a99f78;margin-inline-start:auto;font-size:12px}
 .ao-part{border-top:1px solid rgba(212,175,55,.25);padding-top:6px}.ao-pn{display:block;color:#f3d77a;padding:8px 14px}
 .ao-det{margin:8px 0}.ao-det summary{color:#f3d77a;cursor:pointer}.ao-body{max-height:240px;overflow:auto;white-space:pre-wrap;color:#ddd;padding:8px 0}
+
+[hidden]{display:none!important}
