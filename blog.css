@@ -597,3 +597,26 @@ main#app{padding:0;max-width:none}
 .pt-archive main h2,.pt-archive #app>h2{color:var(--lime)}
 .topbar .wmam-p{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:min(92vw,370px);z-index:600}
 @media(max-width:640px){.topbar{position:relative;z-index:500}}
+
+.cp{max-width:640px;margin:0 auto;background:#121212;border:1px solid rgba(212,175,55,.35);border-radius:18px;overflow:hidden}
+.cp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(212,175,55,.25);color:#f3d77a}
+.cp-x{background:none;border:0;color:#f3d77a;font-size:20px;cursor:pointer}
+.cp-go{background:linear-gradient(#f3d77a,#c9a227);color:#1a1405;border:0;border-radius:999px;padding:8px 22px;font:700 15px Cairo,sans-serif;cursor:pointer}
+.cp-go:disabled{opacity:.5}
+.cp-who{display:flex;gap:12px;padding:14px;align-items:flex-start}
+.cp-av{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid #d4af37;background:#1d1a10;color:#f3d77a;display:flex;align-items:center;justify-content:center;font:700 22px Cairo,sans-serif}
+.cp-w2{flex:1;min-width:0}
+.cp-w2 input#sa2{background:none;border:0;border-bottom:1px dashed rgba(212,175,55,.3);color:#fff;font:700 17px Cairo,sans-serif;padding:2px 0;width:100%}
+.cp-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cp-pill{display:inline-flex;align-items:center;gap:4px;background:#1d1a10;border:1px solid rgba(212,175,55,.45);color:#f3d77a;border-radius:10px;padding:5px 10px;font:600 13px Cairo,sans-serif}
+.cp-pill select,.cp-pill input{background:none;border:0;color:#f3d77a;font:600 13px Cairo,sans-serif;max-width:130px}
+.cp-pill input{width:34px;text-align:center}.cp-pill select option{background:#121212;color:#fff}
+.cp-t{width:100%;background:none;border:0;border-bottom:1px solid rgba(212,175,55,.2);color:#fff;font:700 22px Cairo,sans-serif;padding:8px 14px}
+.cp-b{width:100%;min-height:200px;background:none;border:0;color:#eee;font:400 18px/1.9 Cairo,sans-serif;padding:12px 14px;resize:vertical}
+.cp-t::placeholder,.cp-b::placeholder{color:#8a8266}
+.cp-m{padding:0 14px;min-height:20px}
+.cp-opts{border-top:1px solid rgba(212,175,55,.25)}
+.cp-o{display:flex;align-items:center;gap:14px;padding:14px;border-bottom:1px solid rgba(212,175,55,.15);cursor:pointer;color:#f3d77a}
+.cp-o:last-child{border-bottom:0}
+.cp-o b{display:block;color:#fff;font:600 15px Cairo,sans-serif}.cp-o small{color:#a99f78;font-size:12px}
+.cp-i{font-size:24px}
