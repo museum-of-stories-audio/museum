@@ -11,3 +11,4 @@ window.WHATSAPP_URL='https://chat.whatsapp.com/I1VB3XGnd0JIbYiJ6ZrX8R?s=cl&p=a&i
 window.FACEBOOK_URL='https://www.facebook.com/share/19zT3PAZVv/';
 // true = الزائر غير المسجل يتحوّل للمدونة تلقائيًا. false = يشوف شاشة الدخول/التسجيل (أأمن لمتصفحات ماسنجر وفيسبوك الداخلية اللي بتشيل #/join).
 window.REDIRECT_VISITORS=false;
+window.TIKTOK_URL='https://www.tiktok.com/@1millionpray';
