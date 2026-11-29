@@ -634,3 +634,4 @@ body.apponly .ca a{display:none}
 .ao-pub b{flex:1;color:#fff}.ao-pub small{color:#a99f78}
 .ao-pub .cp-av{width:44px;height:44px;font-size:18px}
 .ao-card .cp-av{display:flex}
+.ao-brand{white-space:nowrap;font-size:19px!important;flex:1 1 auto}.ao-b{min-width:0!important;white-space:nowrap}a.ao-add,button.ao-out{padding:7px 12px}.ao-ph{display:none}
