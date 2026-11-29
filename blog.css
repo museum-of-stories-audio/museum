@@ -620,3 +620,5 @@ main#app{padding:0;max-width:none}
 .cp-o:last-child{border-bottom:0}
 .cp-o b{display:block;color:#fff;font:600 15px Cairo,sans-serif}.cp-o small{color:#a99f78;font-size:12px}
 .cp-i{font-size:24px}
+.cp-rb{flex:none;background:#1d1a10;border:1px solid #d4af37;color:#f3d77a;border-radius:999px;padding:7px 14px;font:600 13px Cairo,sans-serif;cursor:pointer}.cp-rd{border-color:#7a6a3a;color:#a99f78}
+.cp-rec{cursor:default}
