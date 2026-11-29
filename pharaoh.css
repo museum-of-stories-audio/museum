@@ -20,3 +20,5 @@ a.ao-pf img{width:100%;height:100%;object-fit:cover}
 .pf-body{padding:10px 22px 22px}
 .pf-body label{display:block;margin:12px 0 2px;color:#d9b04a;font-weight:700}
 @media(max-width:640px){.pf-cover{height:130px}}
+
+body.apponly .topbar .wrap{min-height:62px}
