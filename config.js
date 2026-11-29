@@ -9,3 +9,5 @@ window.BLOG_URL='https://museumofstories.blogspot.com';
 // لينكات الجروبات (تظهر أيقوناتها في الشريط السفلي لما تتحط، وقبل كده تبقى معطلة)
 window.WHATSAPP_URL='';
 window.FACEBOOK_URL='';
+// true = الزائر غير المسجل يتحوّل للمدونة تلقائيًا. false = يشوف شاشة الدخول/التسجيل (أأمن لمتصفحات ماسنجر وفيسبوك الداخلية اللي بتشيل #/join).
+window.REDIRECT_VISITORS=false;
