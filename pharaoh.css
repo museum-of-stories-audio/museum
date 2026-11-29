@@ -22,3 +22,12 @@ a.ao-pf img{width:100%;height:100%;object-fit:cover}
 @media(max-width:640px){.pf-cover{height:130px}}
 
 body.apponly .topbar .wrap{min-height:62px}
+@media(max-width:560px){
+#aoh{gap:4px}
+.ao-brand{font-size:16px!important;flex:1 1 0!important;min-width:0;overflow:hidden;text-overflow:ellipsis}
+a.ao-add{width:38px;height:38px;padding:0!important;font-size:0!important;display:flex;align-items:center;justify-content:center;border-radius:50%!important;flex:0 0 auto}
+a.ao-add::before{content:'+';font-size:24px;line-height:1;color:#f3d77a}
+.ao-r{gap:4px;flex:0 0 auto}
+.ao-r a.ao-b:not(.ao-pf){font-size:15px;padding:0 2px}
+button.ao-out{padding:6px 10px!important;font-size:12px!important}
+}
