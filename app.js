@@ -342,7 +342,7 @@ if(h=='read'&&!document.getElementById('wmdice')){var b=document.createElement('
 window.APP_ONLY=true;
 function aoHead(){var w=document.querySelector('.topbar .wrap');if(!w)return;var li=!!LS.getItem('wm_uid'),h=document.getElementById('aoh');if(!h){h=document.createElement('div');h.id='aoh';w.appendChild(h)}
 h.innerHTML=(li?'<a class="ao-b ao-add" href="#/add">＋ إضافة محتوى</a>':'<span class="ao-b ao-ph"></span>')+'<a class="ao-brand" href="#/">متحف الكتابة</a>'+(li?'<span class="ao-r"><a class="ao-b" href="#/profile" title="إشعارات">🔔<b id="aonc"></b></a>'+(aoIsAdm()?'<a class="ao-b" href="#/review" title="مراجعة الأعمال">📋 <b id="aorc"></b></a>':'')+'<a class="ao-b ao-pf" href="#/profile" title="الملف الشخصي" aria-label="الملف الشخصي">'+(LS.getItem('wm_avu')?'<img alt="" src="'+esc(LS.getItem('wm_avu'))+'">':'👤')+'</a><button type="button" class="ao-b ao-out" id="aoout">خروج</button></span>':'<span class="ao-b ao-ph"></span>');
-aoCnt();var o=document.getElementById('aoout');if(o)o.onclick=function(){Auth.logout();location.hash='#/';aoRoute('')}}
+aoCnt();var ad=document.querySelector('a.ao-add');if(ad)ad.onclick=function(e){if(location.hash.indexOf('#/add')==0){e.preventDefault();location.hash='#/'}};var o=document.getElementById('aoout');if(o)o.onclick=function(){Auth.logout();location.hash='#/';aoRoute('')}}
 function aoRoute(h){document.body.classList.add('apponly');window.onscroll=null;scrollTo(0,0);aoHead();var f=document.getElementById('flk');if(f)f.innerHTML='';
 if(h=='reset'){resetView();return}
 if(h=='work'){aoWork(location.hash.split('/')[2]);return}
