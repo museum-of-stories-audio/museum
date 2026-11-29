@@ -345,7 +345,9 @@ h.innerHTML=(li?'<a class="ao-b ao-add" href="#/add">＋ إضافة محتوى</
 aoCnt();var ad=document.querySelector('a.ao-add');if(ad)ad.onclick=function(e){if(location.hash.indexOf('#/add')==0){e.preventDefault();location.hash='#/'}};var o=document.getElementById('aoout');if(o)o.onclick=function(){Auth.logout();location.hash='#/';aoRoute('')}}
 function aoRoute(h){document.body.classList.add('apponly');window.onscroll=null;scrollTo(0,0);aoHead();var f=document.getElementById('flk');if(f)f.innerHTML='';
 if(h=='reset'){resetView();return}
-if(!LS.getItem('wm_uid')){aoLogin();return}
+var PUB=window.PUBLISHER_ONLY!==false;
+if(!LS.getItem('wm_uid')){if(PUB&&window.BLOG_URL&&h!='join'&&h!='login'){location.replace(window.BLOG_URL);return}aoLogin();return}
+if(PUB&&h!='profile'&&h!='add'&&!(h=='review'&&aoIsAdm())){h='profile';history.replaceState(null,'','#/profile')}
 if(h=='profile'){if(location.hash.split('/')[2]=='edit')aoProfileEdit();else aoProfile();return}
 if(h=='add'||h=='studio'||h=='me'){aoAdd(location.hash.split('/')[2]||'');return}
 if(h=='review'&&aoIsAdm()){aoReview();return}
