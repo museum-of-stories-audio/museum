@@ -6,3 +6,6 @@ window.WM_CONFIG={provider:'supabase',supabaseUrl:'https://injjthjpfjevnlrmezsg.
 window.PUBLISHER_ONLY=true;
 // رابط المدونة. الزائر غير المسجل بيتحوّل ليها. فاضي = يفتح التسجيل. رابط التسجيل المباشر: #/join
 window.BLOG_URL='https://museumofstories.blogspot.com';
+// لينكات الجروبات (تظهر أيقوناتها في الشريط السفلي لما تتحط، وقبل كده تبقى معطلة)
+window.WHATSAPP_URL='';
+window.FACEBOOK_URL='';
