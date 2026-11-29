@@ -5,4 +5,4 @@ window.WM_CONFIG={provider:'supabase',supabaseUrl:'https://injjthjpfjevnlrmezsg.
 // التطبيق للناشر فقط: تسجيل + صفحته + نشر عمل (وللأدمن المراجعة). false يرجّع الشاشات المخفية.
 window.PUBLISHER_ONLY=true;
 // رابط المدونة. الزائر غير المسجل بيتحوّل ليها. فاضي = يفتح التسجيل. رابط التسجيل المباشر: #/join
-window.BLOG_URL='';
+window.BLOG_URL='https://museumofstories.blogspot.com';
