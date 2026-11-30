@@ -346,7 +346,7 @@ aoBar();aoCnt();var onA=location.hash.indexOf('#/add')==0;[].forEach.call(docume
 function aoClose(ask){var l='#/profile';try{l=sessionStorage.getItem('wm_last')||l}catch(e){}if(/^#\/add/.test(l)||l=='#/'||l=='')l='#/profile';if(ask){var t=document.getElementById('st'),b=document.getElementById('sb');if(((t&&t.value.trim())||(b&&b.value.trim()))&&!confirm('فيه كتابة لسه ما اتبعتتش. تقفل من غير إرسال؟'))return}location.hash=l}
 function aoRoute(h){if(h!='add'){try{sessionStorage.setItem('wm_last',location.hash||'#/profile')}catch(e){}}document.body.classList.add('apponly');document.body.classList.remove('rd-wel');window.onscroll=null;scrollTo(0,0);aoHead();var f=document.getElementById('flk');if(f)f.innerHTML='';
 if(h=='reset'){resetView();return}
-if(h=='read'){document.body.classList.remove('apponly');document.body.classList.add('rdread');window.WMLEG();return}
+if(h=='read'){document.body.classList.remove('apponly');document.body.classList.add('rdread');window.WMLEG();setTimeout(function(){var c=document.querySelector('.cvimg');if(c){c.style.cursor='pointer';c.onclick=function(){var t=document.getElementById('pgw')||document.querySelector('.post-body');if(t)t.scrollIntoView({behavior:'auto',block:'start'})}}},400);return}
 document.body.classList.remove('rdread');if(window.RD&&RD.has(h)){RD.go(h,location.hash.replace('#/','').split('/'));return}
 var PUB=window.PUBLISHER_ONLY!==false;
 if(!LS.getItem('wm_uid')){if(PUB&&window.REDIRECT_VISITORS===true&&window.BLOG_URL&&h!='join'&&h!='login'){location.replace(window.BLOG_URL);return}aoLogin(h=='join');return}
