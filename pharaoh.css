@@ -45,3 +45,9 @@ body.hasbar{padding-bottom:84px}
 #aobar .aob.mid{flex:0 0 64px;height:64px;margin-top:-26px;border-radius:50%;justify-content:center;background:linear-gradient(135deg,#f3d77a,#b8891e);color:#1a1206;border:3px solid #0a0705;box-shadow:0 4px 12px rgba(0,0,0,.6)}
 #aobar .aob.mid span{display:none}
 #aobar .aob.mid svg{width:30px;height:30px;stroke-width:2.4}
+/* v56: compact add menu */
+.ao-types{grid-template-columns:1fr 1fr;gap:8px;max-width:440px}
+.ao-t{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:10px 8px;min-height:92px}
+.ao-t span{font-size:24px}.ao-t b{font-size:15px}.ao-t small{margin:0;font-size:11px;line-height:1.4}
+.cp-b{min-height:130px!important}
+.cp-o{padding:8px 14px!important}
