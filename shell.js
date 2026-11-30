@@ -6,7 +6,7 @@ var NAMES={'':'متحف الكتابة',feed:'متحف الكتابة',lib:'ال
 var EMPTY=/فارغ|لا يوجد|لا توجد|لم تبدأ|اكتب حرفين|ليس لديك|لا نتائج|بعد\.?$/;
 var t=0,mo=null,app0=null;
 function seg(){return (location.hash.replace(/^#\/?/,'').split('/')[0]||'').split('?')[0]}
-function skip(app){var s=seg();return s==='read'||s==='r'||document.body.classList.contains('rdread')||document.body.classList.contains('rd-wel')||!!app.querySelector('.up-head,.rd-wl')}
+function skip(app){var s=seg();if(s===''||s==='feed')return true;return s==='read'||s==='r'||document.body.classList.contains('rdread')||document.body.classList.contains('rd-wel')||!!app.querySelector('.up-head,.rd-wl')}
 function apply(){
  var app=document.getElementById('app');if(!app)return;
  if(skip(app)){if(mo)mo.disconnect();app.classList.remove('wm-pg');var o=app.querySelector(':scope > .wm-shell');if(o)o.remove();if(mo)mo.observe(app0,{childList:true,subtree:true});return}
