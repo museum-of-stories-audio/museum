@@ -372,3 +372,30 @@ body{min-height:100vh;min-height:100dvh}html[data-th=blog]{background:#4b2268}
   #dgg{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important;margin:0!important}
   .dm-st{gap:28px}
 }
+
+/* ===== home post feed (video reference) ===== */
+#rdf{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.rd-post{background:var(--cd);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.rp-h{display:flex;align-items:flex-start;gap:10px;padding:12px 12px 8px}
+.rp-av{flex:none;line-height:0}
+.rp-hb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rp-n{font:700 14px Cairo,sans-serif;color:var(--tx);text-decoration:none}
+.rp-t{font:500 11px Cairo,sans-serif;color:var(--mu)}
+.rp-tag{font:600 11px Cairo,sans-serif;color:var(--ac)}
+.rp-sv{flex:none;background:none;border:0;color:var(--mu);width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.rp-sv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.rp-sv.on{color:var(--ac)}
+.rp-b{display:block;text-decoration:none;color:var(--tx)}
+.rp-tx{margin:0 12px 10px;font:400 14px/1.9 Cairo,sans-serif;color:var(--tx);white-space:pre-wrap}
+.rp-cv{display:block;width:100%;height:auto;background:var(--card)}
+.rp-st{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--ln)}
+.rp-lk{display:inline-flex;align-items:center;gap:5px;font:600 12px Cairo,sans-serif;color:var(--mu)}
+.rp-lk svg{width:15px;height:15px;fill:var(--ac);stroke:none}
+.rp-cn{font:500 12px Cairo,sans-serif;color:var(--mu)}
+.rp-a{display:flex;align-items:center;justify-content:space-between;padding:4px 6px}
+.rp-a>*{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:0;color:var(--mu);font:600 12.5px Cairo,sans-serif;padding:9px 2px;text-decoration:none;border-radius:9px}
+.rp-a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+.rp-a>*:hover,.rp-a>*.on{color:var(--ac);background:rgba(224,182,87,.08)}
+@media(min-width:1000px){
+ #rdf{max-width:680px;margin:10px auto 0}
+}
