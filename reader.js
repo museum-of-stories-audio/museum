@@ -97,7 +97,40 @@ function feedGrid(){var n0=PW.length;if(!FPW){FPW=1;loadPW().then(function(){var
  more(PAGE);if('IntersectionObserver' in window){io=new IntersectionObserver(function(e){if(e[0].isIntersecting)more(PAGE)},{rootMargin:'700px'});io.observe($('dgs'))}
  $('dgg').onclick=function(e){var b=e.target.closest('[data-lib]');if(!b)return;var k=b.getAttribute('data-lib'),m=myl(),j=m.saved.indexOf(k);if(j>-1)m.saved.splice(j,1);else m.saved.push(k);svl(m);var on=m.saved.indexOf(k)>-1;b.classList.toggle('on',on);b.textContent=on?'في المكتبة ✓':'أضف إلى المكتبة'}}
 
-var FPW=0;function feed(){if(!(window.WM_FEATURES&&window.WM_FEATURES.homegrid===false))return feedGrid();var n0=PW.length;if(!FPW){FPW=1;loadPW().then(function(){var h=location.hash;if(PW.length!=n0&&(h==''||h=='#/'||h=='#/feed')&&$('rdf'))feed()})}var it=feedItems(),SK='rd_feed',st={};try{st=JSON.parse(sessionStorage.getItem(SK)||'{}')}catch(e){}var n=st.n||8,a=app();a.innerHTML='<div class="rd-w">'+hero()+'<div id="rdhm"></div>'+rows()+'<div id="rdf"></div><div id="rds" style="height:1px"></div></div>';homeStats();var f=$('rdf'),i=0;function more(k){var h='';while(k-->0&&i<it.length)h+=it[i++];if(h)f.insertAdjacentHTML('beforeend',h);if(i>=it.length&&io){io.disconnect();$('rds').insertAdjacentHTML('beforebegin','<p class="rd-end">وصلت لآخر المنشورات ✓</p>')}}
+
+function tago(d){var t=Date.parse(d||0)||0;if(!t)return '';var s=Math.max(1,Math.floor((Date.now()-t)/1000));var m=Math.floor(s/60),h=Math.floor(m/60),dd=Math.floor(h/24),w=Math.floor(dd/7),mo=Math.floor(dd/30);if(m<1)return 'الآن';if(m<60)return 'منذ '+ar(m)+' دقيقة';if(h<24)return 'منذ '+ar(h)+' ساعة';if(dd<7)return 'منذ '+ar(dd)+' يوم';if(w<5)return 'منذ '+ar(w)+' أسبوع';return 'منذ '+ar(mo)+' شهر'}
+function postCard(w){
+ var a=w.au||'متحف الكتابة',href=w.href||('#/read/'+w.key),k=w.key||w.id;
+ var txt=w.q?('«'+w.q+'»'):cut(w.ex||(w.parts&&w.parts[0]&&w.parts[0].txt)||w.txt||'',220);
+ var m=myl(),saved=m.saved.indexOf(k)>-1,less=(J('wm_less',[])).indexOf(k)>-1;
+ return '<article class="rd-post'+(less?' rp-less':'')+'" data-id="'+esc(k)+'">'+
+ '<div class="rp-h"><a class="rp-av" href="#/author/'+encodeURIComponent(a)+'">'+avA(a,42)+'</a>'+
+ '<div class="rp-hb"><a class="rp-n" href="#/author/'+encodeURIComponent(a)+'">'+esc(a)+'</a>'+
+ '<small class="rp-t">'+tago(w.date||w.published_at)+'</small>'+
+ '<span class="rp-tag">#'+esc((CATN[w.cat]||'ترشيح'))+'</span></div>'+
+ '<button type="button" class="rp-sv'+(saved?' on':'')+'" data-lib="'+esc(k)+'" aria-label="حفظ">'+SV+'<path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>'+
+ '<a class="rp-b" href="'+esc(href)+'"><p class="rp-tx">'+esc(txt)+'</p>'+
+ (w.cv!==undefined?cvh(w.cv,'rp-cv',w.title,a):'')+'</a>'+
+ '<div class="rp-st"><span class="rp-lk">'+SV+'<path d="M12 20s-7-4.5-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.5-7 9-7 9z"/></svg><b>٠</b></span>'+
+ '<span class="rp-cn">تعليقات ٠</span></div>'+
+ '<div class="rp-a"><button type="button" data-act="like" data-k="'+esc(k)+'">'+SV+'<path d="M12 20s-7-4.5-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.5-7 9-7 9z"/></svg><span>إعجاب</span></button>'+
+ '<a href="'+esc(href)+'">'+SV+'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/></svg><span>تعليق</span></a>'+
+ '<button type="button" data-act="less" data-k="'+esc(k)+'">'+SV+'<path d="M6 9l6 6 6-6"/></svg><span>خفض</span></button>'+
+ '<button type="button" data-act="save" data-k="'+esc(k)+'">'+SV+'<path d="M6 3h12v18l-6-4-6 4z"/></svg><span>حفظ</span></button></div>'+
+ '<div class="rp-cm"></div></article>'}
+function postFeed(){var n0=PW.length;if(!FPW){FPW=1;loadPW().then(function(){var h=location.hash;if(PW.length!=n0&&(h==''||h=='#/'||h=='#/feed')&&$('rdf'))postFeed()})}
+ var a=app();a.innerHTML='<div class="rd-w">'+hero()+'<div id="rdhm"></div><div id="rdf"></div><div id="rds" style="height:1px"></div></div>';homeStats();heroLive();nav();
+ var A=fwa('all').filter(function(w){return (J('wm_less',[])).indexOf(w.key||w.id)<0}),i=0,io=null,PAGE=6;
+ function more(k){var h='';while(k-->0&&i<A.length)h+=postCard(A[i++]);var f=$('rdf');if(!f)return;if(h)f.insertAdjacentHTML('beforeend',h);if(i>=A.length&&io)io.disconnect()}
+ more(PAGE);if('IntersectionObserver' in window){io=new IntersectionObserver(function(e){if(e[0].isIntersecting)more(PAGE)},{rootMargin:'700px'});io.observe($('rds'))}
+ var f=$('rdf');if(!f)return;
+ f.onclick=function(e){var b=e.target.closest('[data-act]');if(!b)return;var k=b.getAttribute('data-k'),act=b.getAttribute('data-act');
+  if(act==='like'){if(need())return;var lk=J('wm_lk',{}),on=!lk[k];lk[k]=on;LS.setItem('wm_lk',JSON.stringify(lk));b.classList.toggle('on',on);rpc('work_like',{p_key:k,p_vid:vid(),p_on:on}).catch(function(){});return}
+  if(act==='less'){var l=J('wm_less',[]);if(l.indexOf(k)<0)l.push(k);LS.setItem('wm_less',JSON.stringify(l.slice(0,500)));var art=b.closest('.rd-post');if(art){art.style.display='none';toast('قللنا ظهور العمل ده في الفيد')}return}
+  if(act==='save'){var m=myl(),j=m.saved.indexOf(k);if(j>-1)m.saved.splice(j,1);else m.saved.push(k);svl(m);var on2=m.saved.indexOf(k)>-1;b.classList.toggle('on',on2);toast(on2?'أُضيف إلى المكتبة ✓':'أُزيل من المكتبة');return}}
+}
+
+var FPW=0;function feed(){return postFeed();if(!(window.WM_FEATURES&&window.WM_FEATURES.homegrid===false))return feedGrid();var n0=PW.length;if(!FPW){FPW=1;loadPW().then(function(){var h=location.hash;if(PW.length!=n0&&(h==''||h=='#/'||h=='#/feed')&&$('rdf'))feed()})}var it=feedItems(),SK='rd_feed',st={};try{st=JSON.parse(sessionStorage.getItem(SK)||'{}')}catch(e){}var n=st.n||8,a=app();a.innerHTML='<div class="rd-w">'+hero()+'<div id="rdhm"></div>'+rows()+'<div id="rdf"></div><div id="rds" style="height:1px"></div></div>';homeStats();var f=$('rdf'),i=0;function more(k){var h='';while(k-->0&&i<it.length)h+=it[i++];if(h)f.insertAdjacentHTML('beforeend',h);if(i>=it.length&&io){io.disconnect();$('rds').insertAdjacentHTML('beforebegin','<p class="rd-end">وصلت لآخر المنشورات ✓</p>')}}
 var io=null;heroLive();nav();more(n);if('IntersectionObserver' in window){io=new IntersectionObserver(function(e){if(e[0].isIntersecting)more(6)},{rootMargin:'700px'});io.observe($('rds'))}else{more(999)}
 if(st.y)setTimeout(function(){scrollTo(0,st.y)},30);f.onclick=function(e){if(e.target.closest('a')){try{sessionStorage.setItem(SK,JSON.stringify({n:i,y:window.pageYOffset}))}catch(x){}}}}
 function wcard(w){return '<a class="rd-wk" href="'+(w.href||'#/w/'+w.key)+'">'+cvh(w.cv,'rd-wc',w.title,w.au||'متحف الكتابة')+'<b>'+esc(w.title)+'</b><small>'+(w.series?ar(w.parts.length)+' أجزاء · ':'')+w.st+'</small></a>'}
