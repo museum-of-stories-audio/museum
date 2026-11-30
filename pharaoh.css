@@ -249,3 +249,22 @@ html[data-th=sepia] .rd-hero{background-image:linear-gradient(rgba(246,232,200,.
 html[data-th=read] .rd-hero{background-image:linear-gradient(rgba(255,250,240,.66),rgba(255,250,240,.66)),url("hero-read.svg")!important}
 html[data-th=desert] .rd-hero{background-image:linear-gradient(rgba(30,12,36,.58),rgba(30,12,36,.58)),url("hero-desert.svg")!important}
 html[data-th=blog] .rd-hero{background-image:linear-gradient(rgba(30,14,64,.58),rgba(30,14,64,.58)),url("hero-blog.svg")!important}
+
+/* v87: القائمة داخل الهيدر، والشريط السفلي ملاصق للحافة ومتوسّط */
+.topbar{position:relative!important}
+#aoham{position:absolute!important;top:12px!important;right:10px!important;left:auto!important;z-index:60}
+#rdnav{left:0!important;right:0!important;bottom:0!important;width:100%;box-sizing:border-box;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-radius:26px 26px 0 0!important;border-width:1px 0 0 0!important;margin:0}
+#rdnav a{height:62px}
+body.rd-nv{padding-bottom:84px!important}
+
+/* v87: 7 عناصر في الشريط + دفتر الاقتباسات + قائمة الثيم */
+#rdnav a{font-size:9.5px;min-width:0;padding:0 1px;white-space:nowrap}#rdnav a svg{width:22px;height:22px}#rdnav a.mid{flex:0 0 62px!important;height:62px!important;margin-top:-28px!important}#rdnav a.mid svg{width:27px;height:27px}
+.rd-qs{font:700 11px Cairo,sans-serif;background:none;border:1px solid var(--ln);color:var(--ac);border-radius:99px;padding:1px 10px;margin-inline-start:8px;cursor:pointer}
+.rd-qa{display:flex;gap:8px;margin-top:8px}.rd-qa button{font:700 12px Cairo,sans-serif;background:none;border:1px solid var(--ln);color:var(--ac);border-radius:99px;padding:3px 14px;cursor:pointer}
+#rdsq{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:2200;display:none;font:800 14px Cairo,sans-serif;background:var(--ac);color:var(--on);border:0;border-radius:99px;padding:10px 22px;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+#rdtoast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:2300;display:none;font:700 13px Cairo,sans-serif;background:var(--cd);color:var(--tx);border:1px solid var(--ac);border-radius:99px;padding:8px 18px;white-space:nowrap}
+#rdth{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:95;background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:12px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#rdth>b{display:block;color:var(--ac);font:800 14px Cairo,sans-serif;margin-bottom:8px}#rdth div{display:flex;flex-wrap:wrap;gap:8px}
+#rdth button{display:flex;align-items:center;gap:8px;font:700 13px Cairo,sans-serif;color:var(--tx);background:none;border:1px solid var(--ln);border-radius:99px;padding:6px 12px 6px 14px;cursor:pointer}#rdth button.on{border-color:var(--ac);color:var(--ac)}
+#rdth i{display:block;width:22px;height:22px;border-radius:50%;border:2px solid;position:relative}#rdth u{position:absolute;inset:4px;border-radius:50%}
+body{min-height:100vh;min-height:100dvh}html[data-th=blog]{background:#4b2268}
