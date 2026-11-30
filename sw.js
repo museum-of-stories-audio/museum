@@ -1,4 +1,4 @@
-var V='wm-v94',SHELL=['./','index.html','style.css','blog.css','pharaoh.css','covers-map.json','config.js','app.js','reader.js','content.json','manifest.json','seal.svg','cover-fallback.svg','icon-192.svg'];
+var V='wm-v95',SHELL=['./','index.html','style.css','blog.css','pharaoh.css','covers-map.json','config.js','app.js','reader.js','content.json','manifest.json','seal.svg','cover-fallback.svg','icon-192.svg'];
 /* الكاش للعمل دون اتصال فقط. الشبكة أولًا دائمًا، فلا تظهر نسخة قديمة إلا إذا انقطع الاتصال أو تأخر أكثر من 4 ثوانٍ */
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(V).then(function(c){return Promise.all(SHELL.map(function(u){return c.add(new Request(u,{cache:'reload'})).catch(function(){})}))}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!=V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
