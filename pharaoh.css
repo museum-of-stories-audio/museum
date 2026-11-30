@@ -151,3 +151,9 @@ select{font-size:15px!important;padding:8px!important}
 .rd-sb{display:block;background:var(--cd);border:1px solid var(--ln);color:var(--mu);border-radius:99px;padding:9px 16px;text-decoration:none;margin:4px 0 8px}.rd-in{width:100%;box-sizing:border-box;padding:10px 14px;border-radius:99px;margin-bottom:10px}
 .rd-row{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--ln);text-decoration:none;color:var(--tx)}.rd-row b{display:block;color:var(--ac)}.rd-row small{color:var(--mu);display:block;line-height:1.6}.rd-rc{width:44px;height:62px;object-fit:cover;border-radius:6px;flex:0 0 auto;background:var(--ln)}
 .rd-eg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
+/* v74: ربط متغيرات قارئ المدونة بثيمات التطبيق */
+html{--card:var(--cd);--card2:var(--cd);--line:var(--ln);--lime:var(--ac);--txt:var(--tx);--mut:var(--mu);--tb:var(--cd);--g1:var(--ac);--g3:var(--ac);--rgb:224,182,87}
+html[data-th=sepia]{--rgb:138,90,20}html[data-th=read]{--rgb:166,124,31}html[data-th=desert]{--rgb:243,181,82}
+.pgi,.pgi p{color:var(--tx)!important}
+body.rdread .post-outer,body.rdread .post-outer:hover{background:var(--cd)!important;border-color:var(--ln)!important;box-shadow:none!important}
+body.rdread .post-title{color:var(--ac)!important}
