@@ -2580,12 +2580,12 @@ function home(){
  var ids=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]});
  ids.forEach(function(u){var p=PROF[u]||{display_name:(ALL.filter(function(x){return x.uid==u})[0]||{}).author};wv+='<a href="#a-'+u+'" data-au="'+u+'">'+(p.avatar_url?'<img alt="" loading="lazy" src="'+esc(p.avatar_url)+'">':'<div class="av">'+esc((p.display_name||'ك').charAt(0))+'</div>')+'<span>'+esc(p.display_name)+'</span><small>'+ar(cnt[u])+' عمل</small></a>'});
  var qi=h.indexOf('<h2>اقتباس اليوم</h2>');h=h.slice(0,qi)+wv+'</div><div class="dm-sep"></div>'+h.slice(qi);h+='<h2 id="dgh">الجديد</h2><div class="dgg" id="dgg"></div><div id="dgs" style="height:1px"></div>';setTimeout(function(){window.__dgInit&&window.__dgInit()},60);
- h+='<div class="dm-sep"></div><h2>اقرأ حسب مزاجك</h2><div class="chips" id="dmMood"><button data-m="حزن|فراق|وحدة|دموع|غياب">حزين</button><button data-m="حب|قلب|عيني|اشتياق|لقاء">رومانسي</button><button data-m="سر|غامض|ظلام|لعنة|ليل|مفتاح">غامض</button><button data-m="رحلة|مغامرة|عالم|بوابة|طريق">مغامرة</button><button data-m="أمل|ضحك|حلم|نور|فرح">مبهج</button></div><div id="dmMoodR"></div>';
+ 
  h+='<a class="dm-pub" href="https://museum-of-stories-audio.github.io/museum/#/add/fromblog">✒ انشر معنا</a>';
  document.getElementById('dmM').innerHTML=h;
  document.getElementById('dmGo').onclick=function(e){e.preventDefault();document.getElementById('dmTop').scrollIntoView({behavior:'smooth'})};
  document.getElementById('dmSh').onclick=function(){var an=(window.wmAuth?window.wmAuth(qd.author).name:String(qd.author||'')).replace(/\s+/g,' ').trim();var cr=(!an||an==='متحف الكتابة')?'':(an+((qd.title&&qd.title!==quoteOf(qd))?' · '+qd.title:''));shareImg(quoteOf(qd),cr)};
- document.getElementById('dmMood').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.remove('on')});b.classList.add('on');var re=new RegExp(b.dataset.m);var a=ALL.filter(function(x){return re.test(x.title+' '+x.text)}).slice(0,12);document.getElementById('dmMoodR').innerHTML=a.length?row(a):'<p class="em">مفيش أعمال بالمزاج ده لسه.</p>'}
+ var _mm=document.getElementById('dmMood');if(_mm)_mm.onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.classList.remove('on')});b.classList.add('on');var re=new RegExp(b.dataset.m);var a=ALL.filter(function(x){return re.test(x.title+' '+x.text)}).slice(0,12);document.getElementById('dmMoodR').innerHTML=a.length?row(a):'<p class="em">مفيش أعمال بالمزاج ده لسه.</p>'}
 }
 var KF='الكل',DF=0;
 function search(){var q=document.getElementById('dmQ').value.trim();var on=!!q||R.classList.contains('dfl');R.classList.toggle('dsr',on);if(!on)return;
@@ -3094,4 +3094,4 @@ XMLHttpRequest.prototype.send=function(){var x=this;if(!x.__wmf)return S.apply(t
  try{x.onreadystatechange&&x.onreadystatechange()}catch(e){}try{x.onload&&x.onload()}catch(e){}},0)};
 })();
 </script></body>
-  </html>
+        </html>
