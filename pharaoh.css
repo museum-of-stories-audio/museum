@@ -147,3 +147,7 @@ select{font-size:15px!important;padding:8px!important}
 
 .rd-wel .topbar,.rd-wel #aoham,.rd-wel #aofab,.rd-wel .foot{display:none!important}
 .rd-wl{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}.rd-wl h1{color:var(--ac);margin:0}.rd-wl p{color:var(--mu);margin:0}.rd-wl .rd-bt{min-width:220px;padding:11px 20px;font-size:16px}.rd-wl small{color:var(--mu);max-width:280px;line-height:1.8}
+
+.rd-sb{display:block;background:var(--cd);border:1px solid var(--ln);color:var(--mu);border-radius:99px;padding:9px 16px;text-decoration:none;margin:4px 0 8px}.rd-in{width:100%;box-sizing:border-box;padding:10px 14px;border-radius:99px;margin-bottom:10px}
+.rd-row{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--ln);text-decoration:none;color:var(--tx)}.rd-row b{display:block;color:var(--ac)}.rd-row small{color:var(--mu);display:block;line-height:1.6}.rd-rc{width:44px;height:62px;object-fit:cover;border-radius:6px;flex:0 0 auto;background:var(--ln)}
+.rd-eg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
