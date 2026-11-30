@@ -351,6 +351,7 @@ function aoRoute(h){if(h!='add'){try{sessionStorage.setItem('wm_last',location.h
 if(h=='reset'){resetView();return}
 if(h=='read'){var rid=(location.hash.replace('#/','').split('/')[1]||'').split('?')[0];var leg=function(){document.body.classList.remove('apponly');document.body.classList.add('rdread');window.WMLEG();setTimeout(function(){var c=document.querySelector('.cvimg');if(c){c.style.cursor='pointer';c.onclick=function(){var t=document.getElementById('pgw')||document.querySelector('.post-body');if(t)t.scrollIntoView({behavior:'auto',block:'start'})}}},400);};if(window.RD&&RD.rd){RD.rd(rid,leg);return}leg();return}
 document.body.classList.remove('rdread');if(window.RD&&RD.has(h)){RD.go(h,location.hash.replace('#/','').split('/'));return}
+if(h=='author'){var an='';try{an=decodeURIComponent(location.hash.replace('#/','').split('/').slice(1).join('/').split('?')[0])}catch(e){}document.body.classList.add('apponly');authorView(an);return}
 var PUB=window.PUBLISHER_ONLY!==false;
 if(!LS.getItem('wm_uid')){if(PUB&&window.REDIRECT_VISITORS===true&&window.BLOG_URL&&h!='join'&&h!='login'){location.replace(window.BLOG_URL);return}aoLogin(h=='join');return}
 if(PUB&&h!='profile'&&h!='add'&&h!='publishers'&&!(h=='review'&&aoIsAdm())){h='profile';history.replaceState(null,'','#/profile')}
