@@ -1,0 +1,5 @@
+reader.css  dad721fe86a21eae3d315e16c7453662e567bef206d0e88dde1ecc6e47c5632e
+reader.head.js  7502c9d7c6c81cf7346a8bdf1a5e45d6c058041e7ed45e518392863799b3dbce
+reader.html  d9c93a0971f848f4ebbf5708d153f4d3f7baffe25615fe6f5fda32da0fb30923
+source post page: https://museumofstories.blogspot.com/2026/11/blog-post_238.html
+fetched 2026-11-30
