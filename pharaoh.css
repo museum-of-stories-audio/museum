@@ -358,3 +358,17 @@ body{min-height:100vh;min-height:100dvh}html[data-th=blog]{background:#4b2268}
 #rdht{display:block!important;overflow:hidden!important}#rdht .rd-hpane[hidden]{display:none!important}#rdht .rd-hpane{width:100%}#rdhd{display:flex;position:static;justify-content:center;gap:7px;padding:10px 0 16px}#rdhd button{border:0;border-radius:20px;width:8px;height:8px;min-height:8px;padding:0;background:var(--mu,#7a704f);cursor:pointer;box-shadow:none}#rdhd button.on{width:22px;background:var(--ac,#d9b04a)}#rdhd button:focus-visible{outline:2px solid var(--ac,#d9b04a);outline-offset:4px}#rdht .rd-hs{min-height:268px!important}#rdht .rd-hpane .rd-daily{min-height:24px}
 
 #rdhd{left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;width:100%!important;box-sizing:border-box;max-width:none!important;border:0!important;background:none!important;border-radius:0!important}#rdht .rd-ha{display:block}#rdht .rd-hpane a{box-sizing:border-box}
+
+/* ===== desktop layout: use the width on 1000px+ ===== */
+@media(min-width:1000px){
+  .rd-w{max-width:1200px;padding-left:24px;padding-right:24px}
+  .rd-hero{margin-left:0!important;margin-right:0!important;border-radius:16px;overflow:hidden}
+  .rd-ht{overflow:visible}
+  .rd-hpane{flex:0 0 100%}
+  .rd-hv{max-width:760px;margin:0 auto;padding:34px 28px}
+  .rd-rs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;overflow:visible;margin:0;padding:0}
+  .rd-rc2{flex:none;width:auto}
+  .rd-rcv{width:100%;height:auto;aspect-ratio:2/3}
+  #dgg{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important;margin:0!important}
+  .dm-st{gap:28px}
+}
