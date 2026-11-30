@@ -350,3 +350,7 @@ body{min-height:100vh;min-height:100dvh}html[data-th=blog]{background:#4b2268}
 
 /* v106: الهيرو بلا صور ولا تصنيف */
 .rd-hs img,.rd-hb{display:none!important}.rd-hs .rd-ha{display:block;color:var(--ac)!important;font-weight:700;font-size:13px}.rd-hv em{display:block;font-style:normal;line-height:1.8}.rd-hs{justify-content:flex-start}.rd-hv{align-items:flex-start!important;text-align:right!important}
+
+.rd-daily{display:block;padding:12px 20px 0;color:var(--gold,#c8a555);font-size:12px}.rd-parts{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0}.rd-parts h3{width:100%;margin:0 0 6px}
+/* Daily quote stays complete, including on narrow screens. */
+.rd-hero #rdht .rd-hs{height:auto!important;min-height:252px!important;padding:20px!important}.rd-hero #rdht .rd-hv em{display:block!important;-webkit-line-clamp:unset!important;max-height:none!important;overflow:visible!important;white-space:normal;font-size:13px}.rd-hero #rdht .rd-hv b{font-size:19px!important}.rd-hero #rdht .rd-hv{justify-content:flex-start!important}
