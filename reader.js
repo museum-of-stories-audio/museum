@@ -15,7 +15,9 @@ var g={};D.forEach(function(p){var k=p.series||p.id;(g[k]=g[k]||[]).push(p)});W=
 function cut(t,n){t=String(t||'');if(t.length<=n)return t;var c=t.slice(0,n),i=c.lastIndexOf(' ');return (i>n*.6?c.slice(0,i):c)+'…'}
 function quote(p){var m=p.txt.match(/[^.؟!…\n]{40,170}[.؟!…]/);return m?m[0].trim():cut(p.txt,120)}
 function typ(p){return p.series&&p.part>1?'جزء جديد':CATN[p.cat]||'عمل'}
-function cvh(u,cls){return u?'<img class="'+(cls||'rd-cv')+'" loading="lazy" decoding="async" alt="" src="'+esc(u)+'" onerror="this.style.display=\'none\'">':'<img class="'+(cls||'rd-cv')+'" alt="" src="cover-fallback.svg">'}
+function thu(u){return u&&u.indexOf('https://cdn.jsdelivr.net/')==0?'https://wsrv.nl/?url='+u.slice(8)+'&w='+(cvw||300)+'&output=webp&q=80':u}
+var cvw=0;
+function cvh(u,cls){var w=cls?'':'loading="lazy" ';var t=cls&&cls!='rd-cv'?(cvw=300,thu(u)):(cvw=640,thu(u));return u?'<img class="'+(cls||'rd-cv')+'" '+w+'decoding="async" alt="" data-o="'+esc(u)+'" src="'+esc(t)+'" onerror="var o=this.dataset.o;if(o&&this.src!==o){this.src=o}else{this.onerror=null;this.src=\'cover-fallback.svg\'}">':'<img class="'+(cls||'rd-cv')+'" alt="" src="cover-fallback.svg">'}
 function tagh(t){return t.map(function(x){return '<a class="rd-tg" href="#/cats/'+encodeURIComponent(x)+'">'+esc(x)+'</a>'}).join('')}
 var AUAV='https://injjthjpfjevnlrmezsg.supabase.co/storage/v1/object/public/avatars/40f5d802-9e21-4b4d-9078-bba1cf23fc06/avatar.jpg?v=1';
 function card(p){return '<article class="rd-p" data-id="'+p.id+'"><div class="rd-ph"><img class="rd-av" alt="" width="40" height="40" src="'+AUAV+'" onerror="this.onerror=null;this.src=\'seal.svg\'"><a class="rd-an" href="#/writer">'+esc(p.au)+'</a><span class="rd-tgs">'+tagh(p.tags)+'</span></div><a href="#/read/'+p.id+'" class="rd-cvw">'+cvh(p.cv)+'<span class="rd-bd">'+typ(p)+'</span></a><div class="rd-b"><a class="rd-t" href="#/read/'+p.id+'">'+esc(p.title)+'</a><p class="rd-ex">'+esc(cut(p.txt,230))+'</p><div class="rd-ft"><a class="rd-bt" href="#/read/'+p.id+'">'+(p.series&&p.part>1?'اقرأ الجزء':'اقرأ')+'</a><span class="rd-mt">'+p.date+' · '+ar(p.minutes||1)+' د قراءة</span></div></div></article>'}
