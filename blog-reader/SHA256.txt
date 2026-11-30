@@ -1,5 +1,9 @@
-reader.css  dad721fe86a21eae3d315e16c7453662e567bef206d0e88dde1ecc6e47c5632e
-reader.head.js  7502c9d7c6c81cf7346a8bdf1a5e45d6c058041e7ed45e518392863799b3dbce
-reader.html  d9c93a0971f848f4ebbf5708d153f4d3f7baffe25615fe6f5fda32da0fb30923
+reader.css dad721fe86a21eae3d315e16c7453662e567bef206d0e88dde1ecc6e47c5632e
+reader.head.js 7502c9d7c6c81cf7346a8bdf1a5e45d6c058041e7ed45e518392863799b3dbce
+reader.html d9c93a0971f848f4ebbf5708d153f4d3f7baffe25615fe6f5fda32da0fb30923
 source post page: https://museumofstories.blogspot.com/2026/11/blog-post_238.html
 fetched 2026-11-30
+
+theme backups (gzip+base64 of the Blogger theme XML):
+backup/theme-backup-2026-11-30.xml.gz.b64 48dd025d6ceac0625b5aa544eade4bcf26d16f8b1fc04866273d8da0cd8f6e58  (theme before the app-template work, 524017 bytes unzipped, xml sha a5cb8c3ab2be890f6e63c39e1be8da90689cf96e6bf55833448f867aaae35d19)
+backup/theme-backup-2026-11-30-after-perf.xml.gz.b64 6ccde984d362b8b85d9a3e81dd2e201113a5435544b0eb756d8f7e69a33cbfe8  (latest live theme after perf fixes, 535780 bytes unzipped, xml sha a495d4a4a702860bb08abc30be18da952269378ba3211eddd3c4593ab3d441d0)
