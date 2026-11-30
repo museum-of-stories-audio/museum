@@ -1,0 +1,19 @@
+/* Shared page shell layer. Colours come only from each theme's variables. */
+#app.wm-pg{--wm-r:16px;--wm-line:var(--ln,var(--line,#2c2616));--wm-card:var(--cd,var(--card,#171512));--wm-ac:var(--ac,var(--gold,var(--lime,#d4af37)));max-width:760px;margin-left:auto;margin-right:auto;padding:8px 0 28px;color:var(--tx,var(--txt))}
+.wm-shell{position:relative;display:flex;align-items:center;justify-content:center;height:43px;border:1px solid var(--wm-line);border-radius:12px;background:var(--wm-card);margin:0 0 16px}
+.wm-t{font-size:19px;font-weight:800;margin:0;color:var(--tx,var(--txt));max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
+.wm-home{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:2px;color:var(--wm-ac);text-decoration:none}
+.wm-home svg{width:22px;height:22px}
+.wm-dup{display:none!important}
+/* content cards */
+#app.wm-pg .rd-w{max-width:none;margin:0;padding:18px;border:1px solid var(--wm-line);border-radius:var(--wm-r);background:var(--wm-card);overflow:hidden}
+#app.wm-pg .rd-w:has(.rd-hero){padding:0;border:0;background:none;overflow:visible}
+#app.wm-pg .box,#app.wm-pg .hero,#app.wm-pg .pf,#app.wm-pg .cmt{border:1px solid var(--wm-line);border-radius:var(--wm-r);background:var(--wm-card)}
+#app.wm-pg .box{padding:18px;margin:0 0 16px}
+#app.wm-pg .rd-w>*+*{margin-top:16px}
+#app.wm-pg .rd-p,#app.wm-pg .rd-row,#app.wm-pg .rd-q{border-radius:var(--wm-r);border:1px solid var(--wm-line)}
+#app.wm-pg .rd-w .rd-p,#app.wm-pg .rd-w .rd-q{margin-bottom:16px}
+/* empty banner */
+.wm-empty{display:flex;align-items:center;justify-content:center;gap:8px;margin:30px 6%!important;padding:22px 14px;border-right:4px solid var(--wm-ac);background:var(--bg);color:var(--tx,var(--txt))!important;text-align:center!important;line-height:1.9;border-radius:4px;font-size:inherit}
+.wm-empty svg{width:18px;height:18px;color:var(--wm-ac);flex:none}
+@media(min-width:760px){.wm-shell{height:85px;border-radius:22px;margin-bottom:20px}.wm-t{font-size:37px}.wm-home{right:22px}.wm-home svg{width:39px;height:39px}#app.wm-pg .rd-w{padding:32px}.wm-empty{padding:38px 20px;border-right-width:8px;font-size:22px}.wm-empty svg{width:28px;height:28px}}
