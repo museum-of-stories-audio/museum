@@ -51,7 +51,7 @@ rq2('/rest/v1/stories?select=id,owner_id,author_name,created_at&published=eq.tru
 A[MAINN]={name:MAINN,uid:MUID,n:C.length,last:C.reduce(function(m,x){return x.date>m?x.date:m},'')};
 S.forEach(function(x){var a=A[x.author_name]||(A[x.author_name]={name:x.author_name,uid:x.owner_id,n:0,last:''});a.n++;if(x.created_at>a.last)a.last=x.created_at});
 var L=Object.keys(A).map(function(k){return A[k]}),all=L.length;L.sort(function(a,b){return a.last<b.last?1:-1});L=L.slice(0,6);
-var vk=C.map(wkey).filter(Boolean);
+var vk=C.map(wkey).filter(Boolean).concat(S.map(function(x){return 's'+x.id}));
 return Promise.all([rpc('work_stats',{p_keys:vk}),rq2('/rest/v1/profiles?select=user_id,avatar_url&user_id=in.('+L.map(function(a){return a.uid}).join(',')+')')]).then(function(z){
 var v=(Array.isArray(z[0].j)?z[0].j:[]).reduce(function(t,x){return t+(x.views||0)},0),m={};(Array.isArray(z[1].j)?z[1].j:[]).forEach(function(x){m[x.user_id]=x.avatar_url});
 HMS='<div class="dm-st"><div><b>'+ar(C.length+S.length)+'</b><span>'+pl(C.length+S.length,WK)+'</span></div><div><b>'+ar(all)+'</b><span>'+pl(all,AUT)+'</span></div><div><b>'+ar(v)+'</b><span>'+pl(v,RDS)+'</span></div></div><section class="rd-rw"><div class="rd-rh"><h3>كُتّاب الأسبوع</h3></div><div class="dm-wk">'+L.map(function(a){var im=a.uid==MUID?'seal.svg':m[a.uid];return '<a class="dm-w" href="#/author/'+encodeURIComponent(a.name)+'">'+(im?'<img alt="" loading="lazy" src="'+esc(im)+'">':'<u>'+esc(a.name.charAt(0))+'</u>')+'<b>'+esc(a.name)+'</b><small>'+ar(a.n)+' '+pl(a.n,WK)+'</small></a>'}).join('')+'</div></section>';
