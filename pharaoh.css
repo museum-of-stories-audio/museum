@@ -112,3 +112,14 @@ a.ao-add{visibility:hidden!important;pointer-events:none!important}
 .ao-body,.ao-det{color:var(--tx)!important}
 audio{max-width:100%}
 select{font-size:15px!important;padding:8px!important}
+
+/* v72 */
+#aobar{z-index:2100!important}#aoscrim{z-index:2050!important}#aoham{z-index:2000!important}
+.topbar .ao-out,.topbar #aoout{display:none!important}
+.ao-brand{white-space:nowrap!important;overflow:visible!important;flex:1 1 auto;text-align:center}
+.ao-r{flex:0 0 auto;gap:6px!important}
+.topbar .wrap,.topbar header,.topbar>div{gap:6px}
+.pf-cover:not([style*="url"]){background-image:linear-gradient(135deg,var(--ln),var(--cd) 70%)!important;color:transparent}
+.pf-cover{height:72px!important}.pf-avw{margin-top:-40px!important}
+#aobar .aob{opacity:1!important}
+#pvs>div{min-width:0!important;flex:1 1 0!important;padding:8px 6px!important}
