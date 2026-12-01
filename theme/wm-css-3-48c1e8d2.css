@@ -389,3 +389,5 @@ body.ahs #wmd{margin-top:62px}
 .wmx-sv button.on{opacity:1}.wmx-sv button.on svg{fill:currentColor}.wmx-sv button.mine svg{filter:drop-shadow(0 0 3px currentColor)}
 .wmx-sl{font:700 13px 'Cairo',sans-serif;opacity:.85}
 .wmx-sm{flex:0 0 100%;font:700 13px 'Cairo',sans-serif}.wmx-sm:empty{display:none}.wmx-sm a{color:var(--lime,#d4af37)}
+
+/*bbar2*/@media(max-width:700px){body.pt-item .bmk>.hmsep,body.wm-rd .bmk>.hmsep{order:1;flex:1 1 27%!important}body.pt-item .bmk>#wmdice,body.wm-rd .bmk>#wmdice{order:2;flex:1 1 46%!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 6px}body.pt-item .bmk>#wmdice::after,body.wm-rd .bmk>#wmdice::after{content:"\0627\0636\063A\0637  \0644\062A\062D\0645\064A\0644  \0642\0631\0627\0621\0629  \0639\0634\0648\0627\0626\064A\0629";font:700 10px/1.3 Cairo,sans-serif;text-align:center;color:inherit}body.pt-item .bmk>.wmtm,body.wm-rd .bmk>.wmtm{order:3;flex:1 1 27%!important}}
