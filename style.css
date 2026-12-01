@@ -29,16 +29,9 @@ audio{width:100%;margin:8px 0}
 .err{color:#ff8a80;font-size:14px}.note{color:var(--mut);font-size:13px}
 .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
 
-body.light{--bg:#f6f1e4;--card:#fffaf0;--gold:#8a6a10;--tx:#241f14;--mut:#6b6450;--ln:#e0d6b8}
-body.light header{background:#f6f1e4ee}body.light .btn{color:#fff}body.light input{background:#fff}
-body.light .hero{background:radial-gradient(circle at 50% 0,#efe2b8,#f6f1e4 70%);border-color:#b8942c}
 .th{background:none;border:0;color:var(--gold);font:inherit;font-size:14px;cursor:pointer}
-body.light .btn.ghost{color:var(--gold);background:none}
 nav{align-items:center;white-space:nowrap;gap:10px}.th{padding:0 4px;line-height:1}
 .brand span{white-space:nowrap;font-size:18px}
-body.sepia{--bg:#f1e4c8;--card:#f8edd5;--gold:#7a4b12;--tx:#3b2a14;--mut:#7a6648;--ln:#dcc79c}
-body.sepia header{background:#f1e4c8ee}body.sepia .btn{color:#fff}body.sepia .btn.ghost{color:var(--gold);background:none}body.sepia input{background:#fff8e8}
-body.sepia .hero{background:radial-gradient(circle at 50% 0,#e8d4a2,#f1e4c8 70%);border-color:#b8942c}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
 .stats div{background:var(--card);border:1px solid var(--ln);border-radius:10px;text-align:center;padding:10px 4px}
 .stats b{display:block;color:var(--gold);font-size:20px}.stats small{font-size:11px;color:var(--mut)}
@@ -49,7 +42,6 @@ body.sepia .hero{background:radial-gradient(circle at 50% 0,#e8d4a2,#f1e4c8 70%)
 select.chip{padding:5px 10px;background:var(--card)}
 .read small a{color:var(--gold)}
 textarea{width:100%;min-height:80px;padding:11px;border-radius:8px;border:1px solid var(--ln);background:#111;color:var(--tx);font:inherit;margin:5px 0}
-body.light textarea,body.sepia textarea{background:#fff}
 .cmt{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px;margin:8px 0}.cmt.hid{opacity:.55}
 .ch{display:flex;justify-content:space-between;gap:8px;font-size:14px}.ch a{color:var(--gold);font-weight:700}.ch small{color:var(--mut)}
 .cb{white-space:pre-wrap;line-height:1.8;margin:6px 0;font-size:16px}
