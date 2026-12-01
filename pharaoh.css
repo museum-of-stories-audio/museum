@@ -396,6 +396,7 @@ body{min-height:100vh;min-height:100dvh}html[data-th=blog]{background:#4b2268}
 .rp-a>*{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:0;color:var(--mu);font:600 12.5px Cairo,sans-serif;padding:9px 2px;text-decoration:none;border-radius:9px}
 .rp-a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
 .rp-a>*:hover,.rp-a>*.on{color:var(--ac);background:rgba(224,182,87,.08)}
+.rp-a>[data-act="like"].on svg{fill:currentColor}
 @media(min-width:1000px){
  #rdf{max-width:680px;margin:10px auto 0}
 }
