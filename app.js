@@ -358,7 +358,7 @@ if(h=='terms'||h=='privacy'){legalView(h);return}
 var PUB=window.PUBLISHER_ONLY!==false;
 if(!LS.getItem('wm_uid')){if(PUB&&window.REDIRECT_VISITORS===true&&window.BLOG_URL&&h!='join'&&h!='login'){location.replace(window.BLOG_URL);return}aoLogin(h=='join');return}
 if(PUB&&h!='profile'&&h!='add'&&h!='publishers'&&!(h=='review'&&aoIsAdm())){h='profile';history.replaceState(null,'','#/profile')}
-if(h=='profile'){if(location.hash.split('/')[2]=='edit')aoProfileEdit();else if(window.WM_FEATURES.profiles&&location.hash.split('/')[2]!='manage')upProfile(LS.getItem('wm_uid'));else aoProfile();return}
+if(h=='profile'){var ps2=location.hash.split('/')[2];if(ps2=='edit')aoProfileEdit();else if(ps2=='manage'||!window.WM_FEATURES.profiles)aoProfile();else if(ps2)upProfile(LS.getItem('wm_uid'));else pfSelf();return}
 if(h=='add'||h=='studio'||h=='me'){var hs=location.hash.split('/');if(hs[2]=='part'){aoPart(hs[3]);return}if(h=='add'&&hs[2]=='edit'&&hs[3]){aoEdit(hs[3]);return}aoAdd(hs[2]||'');return}
 if(h=='review'&&aoIsAdm()){aoReview();return}
 if(h=='founder'){aoFounder();return}
@@ -426,6 +426,62 @@ window.WMQuoteSave=function(txt,wid){var uid=LS.getItem('wm_uid');if(!uid||!wind
 window.WMQuoteDel=function(txt){var uid=LS.getItem('wm_uid');if(!uid||!window.WM_FEATURES.quotes)return;rq('/rest/v1/saved_quotes?body=eq.'+encodeURIComponent(String(txt).slice(0,500)),{method:'DELETE',headers:{Prefer:'return=minimal'}})};
 window.WMQuotePull=function(){var uid=LS.getItem('wm_uid');if(!uid||!window.WM_FEATURES.quotes)return Promise.resolve();return rq('/rest/v1/saved_quotes?select=body,work_id,created_at&order=created_at.desc&limit=300').then(function(r){if(!r.ok||!Array.isArray(r.j))return;var l=[];try{l=JSON.parse(LS.getItem('wm_qt')||'[]')}catch(e){}var have={},add=0;l.forEach(function(x){have[x.t]=1});r.j.forEach(function(x){if(x.body&&!have[x.body]){have[x.body]=1;l.push({t:x.body,id:x.work_id||'',ts:+new Date(x.created_at)||Date.now()});add++}});if(add)try{LS.setItem('wm_qt',JSON.stringify(l.slice(0,300)))}catch(e){}}).catch(function(){})};
 window.WMRecordRead=function(id,progress){if(!LS.getItem('wm_uid')||!cur())return;var d=ud();if(!d)return;d.prog=d.prog||{};d.done=d.done||[];d.prog[id]=Math.max(d.prog[id]||0,progress||0);if(progress>=.97&&d.done.indexOf(id)<0)d.done.push(id);sd(d)};
+
+
+function pfSelf(){
+ var uid=LS.getItem('wm_uid')||'',nm=LS.getItem('wm_name')||'قارئ',av=LS.getItem('wm_av')||'';
+ var P='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
+ var E=window.esc||function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ app.innerHTML='<div class="rd-w">'
+  +'<div class="pf-ban"><img src="seal.svg" alt=""><b>متحف الكتابة</b></div>'
+  +'<div id="rdhm" style="display:none"></div><div id="pfst"></div>'
+  +'<div class="pf-hd">'
+   +'<div class="pf-av" id="pfav">'+(av?'<img src="'+E(av)+'" alt="">':E((nm||'ع').trim().charAt(0)))+'</div>'
+   +'<div class="pf-id"><b id="pfnm">'+E(nm)+'</b><span class="pf-badge">عضو</span></div>'
+   +'<button type="button" class="pf-out" id="pfout" aria-label="خروج">'+P+'<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg></button>'
+  +'</div>'
+  +'<p class="pf-bio" id="pfbio">لا يوجد وصف بعد</p>'
+  +'<a class="pf-edit" href="#/profile/edit">'+P+'<path d="M4 20l1-4L16 5l3 3L8 19z"/></svg><span>تعديل</span></a>'
+  +'<div class="pf-tabs">'
+   +'<button type="button" data-pft="works" class="on">منشوراتي</button>'
+   +'<button type="button" data-pft="saved">المحفوظات</button>'
+   +'<button type="button" data-pft="following">أتابع</button>'
+  +'</div>'
+  +'<div id="pfl" class="pf-list"><p class="note" style="text-align:center">جارٍ التحميل…</p></div>'
+  +'<a class="pf-qb" href="#/quotes">'+P+'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>دفتر اقتباساتي</span></a>'
+ +'</div>';
+ if(window.homeStats){try{window.homeStats();var t0=document.getElementById('rdhm'),n=0,iv=setInterval(function(){var s0=t0&&t0.querySelector('.dm-st');if(s0){var b0=document.getElementById('pfst');if(b0)b0.innerHTML=s0.outerHTML;clearInterval(iv)}else if(++n>32)clearInterval(iv)},250)}catch(e){}}
+ var out=document.getElementById('pfout');
+ if(out)out.onclick=function(){var o=document.getElementById('aoout');if(o){o.click();return}try{LS.removeItem('wm_uid')}catch(e){}location.hash='#/'};
+ var box=document.getElementById('pfl');
+ function esc2(x){return E(x)}
+ function empty(t){return '<div class="pf-empty">'+P+'<path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/></svg><span>'+t+'</span></div>'}
+ function card(o){var cv=o.cover_url||o.cover||o.cv||'',tt=o.title||'عمل',h=o.href||(o.post_id?'#/read/'+encodeURIComponent(o.post_id):(o.work_id?'#/read/'+encodeURIComponent(o.work_id):(o.key?'#/read/'+encodeURIComponent(o.key):'')));return '<a class="pf-c" href="'+esc2(h)+'">'+(cv?'<img class="pf-cv" src="'+esc2(cv)+'" alt="" loading="lazy">':'<span class="pf-cv"></span>')+'<b>'+esc2(tt)+'</b></a>'}
+ function draw(t){
+  if(!box)return;
+  if(t==='saved'){
+   var sv=[];try{var AWf=window.AW,m=myl();sv=AWf?AWf().filter(function(w){return m.saved.indexOf(w.key)>-1}):[]}catch(e){}
+   box.innerHTML=sv.length?'<div class="pf-grid">'+sv.map(card).join('')+'</div>':empty('لم تحفظ أي عمل بعد');
+   return}
+  box.innerHTML='<p class="note" style="text-align:center">جارٍ التحميل…</p>';
+  upRPC('profile_tab',{p_id:uid,p_tab:t}).then(function(r){
+   if(!r.ok){box.innerHTML=empty('تعذر التحميل');return}
+   var l=Array.isArray(r.j)?r.j:[];
+   if(t==='following'){
+    box.innerHTML=l.length?'<div class="pf-fl">'+l.map(function(x){var n=x.display_name||'عضو';return '<a class="pf-f" href="#/u/'+esc2(x.user_id)+'">'+(x.avatar_url?'<img src="'+esc2(x.avatar_url)+'" alt="">':'<u>'+esc2(n.charAt(0))+'</u>')+'<span>'+esc2(n)+'</span></a>'}).join('')+'</div>':empty('لا تتابع أحدًا بعد');
+    return}
+   box.innerHTML=l.length?'<div class="pf-grid">'+l.map(card).join('')+'</div>':empty('لم تقم بنشر أي ترشيح بعد');
+  }).catch(function(){box.innerHTML=empty('تعذر التحميل')});
+ }
+ document.querySelectorAll('[data-pft]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-pft]').forEach(function(x){x.classList.toggle('on',x===b)});draw(b.getAttribute('data-pft'))}});
+ draw('works');
+ rq('/rest/v1/profiles?select=display_name,bio,avatar_url&user_id=eq.'+uid).then(function(r){
+  var p=(r.j&&r.j[0])||{},n1=document.getElementById('pfnm'),a1=document.getElementById('pfav'),b1=document.getElementById('pfbio');
+  if(p.display_name&&n1)n1.textContent=p.display_name;
+  if(p.avatar_url&&a1)a1.innerHTML='<img src="'+esc2(p.avatar_url)+'" alt="">';
+  if(b1&&p.bio)b1.textContent=p.bio;
+ }).catch(function(){});
+}
 
 function aoProfile(){var uid=LS.getItem('wm_uid');
 app.innerHTML='<div class="pf"><div class="pf-cover" id="pfc"></div><div class="pf-avw"><div class="pf-av" id="pfa"><span>👤</span></div></div><div class="pf-body" style="text-align:center"><h2 id="pvn" style="margin:6px 0 0"></h2><div class="note" id="pvu" dir="ltr"></div><p id="pvb" style="white-space:pre-wrap;line-height:1.9;margin:14px 0"></p><div id="pvs" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px"></div><div id="pvnt" style="text-align:right"></div><a class="cp-go" href="#/profile/edit" style="display:block;text-decoration:none;text-align:center;margin-bottom:10px">✏️ تعديل ملفك</a><a class="cp-go" href="#/add" style="display:block;text-decoration:none;text-align:center">✍️ إضافة محتوى</a><h3 style="margin:22px 0 8px;text-align:right">أعمالي</h3><div id="aol" style="text-align:right"></div></div></div>';
