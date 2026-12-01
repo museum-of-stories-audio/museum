@@ -179,6 +179,45 @@ function fs(){return Math.min(30,Math.max(14,parseInt(LS.getItem('wm_fs'))||18))
 function bkd(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');if(!m)return iso||'';var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];return ar(+m[3])+' '+M[+m[2]-1]+' '+ar(m[1])}
 var RXN={like:['👍','أعجبني'],love:['❤️','حبيته'],haha:['😂','هههه'],wow:['😮','مذهل'],sad:['😢','حزين'],angry:['😡','غاضب']};
 function bkago(t){var s=(Date.now()-new Date(t))/1000;if(s<60)return 'الآن';if(s<3600)return 'من '+ar(Math.floor(s/60))+' د';if(s<86400)return 'من '+ar(Math.floor(s/3600))+' س';return 'من '+ar(Math.floor(s/86400))+' يوم'}
+/* ---- تحميل القصة PDF (يُرسم النص بمحرك المتصفح فيطلع العربي سليم) ---- */
+function wmPdfBuild(p,onP){var PW=1240,PH=1754,M=130,FS=40,LH=76,IW=PW-2*M,FF=(getComputedStyle(document.body).fontFamily||'serif');
+var pages=[],MUS='متحف الكتابة';
+function mk(){var c=document.createElement('canvas');c.width=PW;c.height=PH;var x=c.getContext('2d');x.fillStyle='#fbf7ee';x.fillRect(0,0,PW,PH);x.direction='rtl';x.textAlign='right';x.textBaseline='alphabetic';return {c:c,x:x}}
+function img(u){return new Promise(function(ok){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){try{var t=document.createElement('canvas');t.width=2;t.height=2;t.getContext('2d').drawImage(i,0,0,2,2);t.toDataURL();ok(i)}catch(e){ok(null)}};i.onerror=function(){ok(null)};i.src=u})}
+function wrap(x,t,w){var ws=t.split(/\s+/).filter(Boolean),ls=[],cur='';ws.forEach(function(s){var n=cur?cur+' '+s:s;if(x.measureText(n).width>w&&cur){ls.push(cur);cur=s}else cur=n});if(cur)ls.push(cur);return ls}
+var fam=FF;
+return (document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 56px '+fam,p.title||'ا'),document.fonts.load(FS+'px '+fam,'ابتث')]).catch(function(){}):Promise.resolve()).then(function(){
+var cu=p.cv||p.coverLocal||'';return (cu?img(cu):Promise.resolve(null)).then(function(ci){return ci||img('seal.webp')})}).then(function(ci){
+var P=mk(),x=P.x;
+x.fillStyle='#1b1a17';x.fillRect(0,0,PW,PH);
+if(ci){var s=Math.max(IW/ci.width,760/ci.height),dw=ci.width*s,dh=ci.height*s,bx=M,by=170;x.save();x.beginPath();x.rect(bx,by,IW,760);x.clip();x.drawImage(ci,bx+(IW-dw)/2,by+(760-dh)/2,dw,dh);x.restore()}
+x.fillStyle='#d9b45f';x.font='600 38px '+fam;x.textAlign='center';x.fillText(MUS,PW/2,110);
+x.fillStyle='#fbf7ee';x.font='700 76px '+fam;var tl=wrap(x,p.title||'',IW),y=1060;tl.slice(0,4).forEach(function(l){x.fillText(l,PW/2,y);y+=110});
+x.fillStyle='#d9b45f';x.font='500 44px '+fam;y+=30;x.fillText(p.au||MUS,PW/2,y);
+x.fillStyle='#b9b09a';x.font='400 32px '+fam;x.fillText(bkd(p.date),PW/2,y+70);
+x.fillStyle='#d9b45f';x.fillRect(PW/2-60,PH-190,120,3);x.font='400 30px '+fam;x.fillText(MUS,PW/2,PH-120);
+pages.push(P.c);
+var blocks=(p.blocks&&p.blocks.length?p.blocks:[p.txt||'']).filter(Boolean),Q=mk(),qy=M+20,pg=1;
+function foot(Z,n){var z=Z.x;z.textAlign='center';z.fillStyle='#8a8272';z.font='400 28px '+fam;z.fillText(MUS+' · '+ar(n),PW/2,PH-70);z.textAlign='right'}
+Q.x.font=FS+'px '+fam;
+blocks.forEach(function(b){Q.x.font=FS+'px '+fam;var ls=wrap(Q.x,b,IW);ls.forEach(function(l){if(qy>PH-M-60&&pages.length<250){foot(Q,++pg);pages.push(Q.c);Q=mk();qy=M+20}Q.x.font=FS+'px '+fam;Q.x.fillStyle='#24211b';Q.x.fillText(l,PW-M,qy);qy+=LH});qy+=LH*.45});
+foot(Q,++pg);pages.push(Q.c);
+if(onP)onP(pages.length);
+return pages.map(function(c){var d=c.toDataURL('image/jpeg',.82).split(',')[1],bs=atob(d),u=new Uint8Array(bs.length);for(var i=0;i<bs.length;i++)u[i]=bs.charCodeAt(i);return u})}).then(function(jp){
+var enc=new TextEncoder(),parts=[],off=0,xr=[];function put(a){if(typeof a=='string')a=enc.encode(a);parts.push(a);off+=a.length}
+function obj(n,fn){xr[n]=off;put(n+' 0 obj\n');fn();put('\nendobj\n')}
+var N=jp.length;put('%PDF-1.4\n');
+obj(1,function(){put('<</Type/Catalog/Pages 2 0 R>>')});
+obj(2,function(){var k=[];for(var i=0;i<N;i++)k.push((3+i*3)+' 0 R');put('<</Type/Pages/Count '+N+'/Kids['+k.join(' ')+']>>')});
+for(var i=0;i<N;i++){(function(i){var pn=3+i*3,cn=pn+1,im=pn+2;
+obj(pn,function(){put('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I'+i+' '+im+' 0 R>>>>/Contents '+cn+' 0 R>>')});
+obj(cn,function(){var s='q 595 0 0 842 0 0 cm /I'+i+' Do Q';put('<</Length '+s.length+'>>\nstream\n'+s+'\nendstream')});
+obj(im,function(){put('<</Type/XObject/Subtype/Image/Width '+PW+'/Height '+PH+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jp[i].length+'>>\nstream\n');put(jp[i]);put('\nendstream')})})(i)}
+var sx=off,tot=3+N*3;put('xref\n0 '+tot+'\n0000000000 65535 f \n');
+for(var j=1;j<tot;j++)put(('0000000000'+xr[j]).slice(-10)+' 00000 n \n');
+put('trailer\n<</Size '+tot+'/Root 1 0 R>>\nstartxref\n'+sx+'\n%%EOF');
+return new Blob(parts,{type:'application/pdf'})})}
+function wmPdfDl(p,btn){if(btn.dataset.b)return;btn.dataset.b=1;var t0=btn.textContent;btn.textContent='جارٍ تجهيز الملف…';wmPdfBuild(p).then(function(bl){var a=document.createElement('a'),u=URL.createObjectURL(bl);a.href=u;a.download=((p.title||'قصة').replace(/[\\\/:*?"<>|\n]+/g,' ').trim().slice(0,60)||'قصة')+' - متحف الكتابة.pdf';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},4000);window.__wmPdfSize=bl.size;btn.textContent='✓ تم التحميل'}).catch(function(e){window.__wmPdfErr=String(e);btn.textContent='تعذّر تجهيز الملف، حاول مرة أخرى'}).then(function(){delete btn.dataset.b;setTimeout(function(){btn.textContent=t0},3500)})}
 function read(id){var p=PM[id];if(!p){feed();return}var w=W.filter(function(x){return x.parts.indexOf(p)>-1})[0]||{key:p.id,parts:p.pub&&p.series?Object.keys(PM).map(function(k){return PM[k]}).filter(function(x){return x.pub&&x.series==p.series&&x.au==p.au}).sort(function(a,b){return (a.part||1)-(b.part||1)}):[p]},i=w.parts.indexOf(p),pv=w.parts[i-1],nx=w.parts[i+1];
 window.onscroll=null;window.onresize=null;
 var SV='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">';
@@ -206,7 +245,7 @@ var h='<div class="rd-w rd-bk">'+
 '<div class="bk-sh"><span>شارك:</span><a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(p.title+' '+appUrl)+'">واتساب</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(appUrl)+'">فيسبوك</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(p.title)+'&url='+encodeURIComponent(appUrl)+'">X</a><button type="button" id="bkcp">نسخ الرابط</button></div>'+
 (w.parts.length>1?'<section class="rd-parts"><h3>أجزاء العمل</h3>'+w.parts.map(function(x){return '<a class="chip'+(x.id==p.id?' on':'')+'" href="#/read/'+x.id+'">'+ar(x.part||1)+' · '+esc(x.title)+'</a>'}).join('')+'</section>':'')+'<div class="bk-pn2">'+(nx?'<a class="rd-bt" href="#/read/'+nx.id+'">← القصة التالية</a>':'<span></span>')+(pv?'<a class="rd-bt" href="#/read/'+pv.id+'">القصة السابقة →</a>':'<span></span>')+'</div>'+
 (nx?'<a class="bk-nxt" href="#/read/'+nx.id+'">'+cvh(nx.cv,'bk-nc')+'<span class="bk-nb"><small>القصة التالية</small><b>'+esc(nx.title)+'</b></span><i>◂</i></a>':'<a class="bk-nxt" href="#/lib"><span class="bk-nb"><small>خلّصت القراءة؟</small><b>اختار قصتك الجاية</b></span><i>◂</i></a>')+
-'<div class="bk-ft"><a class="rd-bt rd-gh" href="'+(p.pub?'#/author/'+encodeURIComponent(p.au):'#/w/'+w.key)+'">'+(p.pub?'← صفحة الكاتب':'← العودة للعمل')+'</a> <a class="rd-bt rd-gh" href="'+esc(window.BLOG_URL||'#')+'" target="_blank" rel="noopener">رجوع للموقع الأصلي</a></div></div>';
+'<div class="bk-ft"><button type="button" class="rd-bt" id="bkpdf">⬇ حمّل القصة PDF</button> <a class="rd-bt rd-gh" href="'+(p.pub?'#/author/'+encodeURIComponent(p.au):'#/w/'+w.key)+'">'+(p.pub?'← صفحة الكاتب':'← العودة للعمل')+'</a> <a class="rd-bt rd-gh" href="'+esc(window.BLOG_URL||'#')+'" target="_blank" rel="noopener">رجوع للموقع الأصلي</a></div></div>';
 app().innerHTML=h;
 /* ---- الكتاب ---- */
 var GAP=40,cur=0,N=1,STEP=0,busy=0,SK='wmbk4:'+p.id,FK='wmbk_fs';
@@ -240,7 +279,7 @@ window.RDBK={flip:flip,layout:layout,state:function(){return{cur:cur,N:N}}};
 /* ---- صوت ومشاركة ---- */
 var ab=$('bkab');if(ab)ab.onclick=function(){$('bkap').classList.toggle('on')};
 $('bkcom').onclick=function(){var s=document.querySelector('.bk-soc'),op=s.classList.toggle('wmo');this.classList.toggle('on',op);var e=$('bkcm');if(e&&op){e.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){var f=$('wcb');if(f){try{f.focus({preventScroll:true})}catch(x){f.focus()}}},450)}};
-$('bksh').onclick=function(){if(navigator.share)navigator.share({title:p.title,url:appUrl}).catch(function(){});else $('bkcp').onclick()};
+$('bkpdf').onclick=function(){wmPdfDl(p,this)};$('bksh').onclick=function(){if(navigator.share)navigator.share({title:p.title,url:appUrl}).catch(function(){});else $('bkcp').onclick()};
 var bmk=function(){var m=myl();return m.saved.indexOf(w.key)>-1};$('bkbm').classList.toggle('on',bmk());$('bkbm').onclick=function(){var m=myl(),ix=m.saved.indexOf(w.key);if(ix>-1){m.saved.splice(ix,1);toast('أُزيل من مكتبتي')}else{m.saved.push(w.key);toast('حُفظ في مكتبتي')}svl(m);$('bkbm').classList.toggle('on',bmk())};
 $('bkcp').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(appUrl).then(function(){toast('تم نسخ الرابط')}).catch(function(){});else toast('انسخ الرابط من شريط العنوان')};
 /* ---- التفاعل ---- */
