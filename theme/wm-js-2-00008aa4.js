@@ -71,25 +71,6 @@ if(ol){var mr=/max-results=(\d+)/.exec(ol.href),n=document.querySelectorAll('.pt
 //]]>
 ;
 //<![CDATA[
-(function(){var m=document.querySelector('.topbar .menu');if(!m)return;var w=document.querySelector('.topbar .wrap');
-var b=document.createElement('button');b.id='hb';b.type='button';b.setAttribute('aria-label','القائمة');b.innerHTML='&#9776;';w.appendChild(b);
-var d=document.createElement('div');d.id='dr';d.innerHTML='<div class="dt"><span>متحف الكتابة</span><button type="button" aria-label="إغلاق">&times;</button></div>';
-var c=m.cloneNode(true);c.classList.remove('menu');d.appendChild(c);
-var o=document.createElement('div');o.id='dov';document.body.appendChild(o);document.body.appendChild(d);
-function t(f){document.body.classList.toggle('dopen',f)}
-b.onclick=function(){t(true)};o.onclick=function(){t(false)};d.querySelector('button').onclick=function(){t(false)};
-})();
-//]]>
-;
-//<![CDATA[
-(function(){var dr=document.getElementById('dr');if(!dr)return;var SBU='https://injjthjpfjevnlrmezsg.supabase.co',SBK='sb_publishable_D-8O_8tb5jj4M01mppyreg_QyCAzd0q';
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function rdr(o){if(dr.querySelector('.wmpl'))return;var s=document.createElement('div');s.className='wmpl';var mi='https://cdn.jsdelivr.net/gh/museum-of-stories-audio/covers@main/brand/logo-180.png';s.innerHTML='<a class="wmpl-a" href="/#w-mashour"><span class="wmpl-i">'+(mi&&/^(https:\/\/|data:image\/)/.test(mi)?'<img alt="" src="'+esc(mi)+'">':'<b>م</b>')+'</span><span class="wmpl-n">محمد عاشور عبد العاطي</span></a>'+o.map(function(p){return '<a class="wmpl-a" href="/#u-'+encodeURIComponent(p.id)+'"><span class="wmpl-i">'+(/^https:\/\//.test(p.a||'')?'<img alt="" loading="lazy" data-s="https://wsrv.nl/?url='+encodeURIComponent(p.a)+'&w=96&h=96&fit=cover&output=webp&q=75">':'<b>'+esc(p.n.trim().charAt(0))+'</b>')+'</span><span class="wmpl-n">'+esc(p.n)+'</span></a>'}).join('');
-s.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))document.body.classList.remove('dopen')});dr.appendChild(s);function ld(){var l=s.querySelectorAll('img[data-s]');for(var i=0;i<l.length;i++){l[i].src=l[i].getAttribute('data-s');l[i].removeAttribute('data-s')}}if(document.body.classList.contains('dopen'))ld();else{try{var mo=new MutationObserver(function(){if(document.body.classList.contains('dopen')){mo.disconnect();ld()}});mo.observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){ld()}}}
-fetch(SBU+'/rest/v1/published_works?select=user_id,author_name,author_avatar_url&order=published_at.desc&limit=300',{headers:{apikey:SBK}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var m={},o=[];(j||[]).forEach(function(x){if(!x.user_id||!x.author_name)return;if(!m[x.user_id]){m[x.user_id]=1;o.push({id:x.user_id,n:x.author_name,a:x.author_avatar_url})}});rdr(o)}).catch(function(){rdr([])})})();
-//]]>
-;
-//<![CDATA[
 (function(){
 var G=[['نصوص','/search/label/'+encodeURIComponent('نصوص'),0],['قصص قصيرة','/search/label/'+encodeURIComponent('قصص قصيرة'),0],['رحلة للعوالم السبعة','/p/blog-page_423.html',1],['بوابة العوالم','/search/label/'+encodeURIComponent('بوابة العوالم'),1],['حكايات لم تُحكى','/p/blog-page_684.html',1],['الساعة الملعونة','/p/blog-page_558.html',1],['مذكرات عادل مرسي','/p/blog-page_26.html',1],['من ملفات سرية','/search/label/'+encodeURIComponent('من ملفات سرية'),1],['نوفيلات','/search/label/'+encodeURIComponent('نوفيلات'),1],['مقالات','/search/label/'+encodeURIComponent('مقالات'),1],['شعر','/search/label/'+encodeURIComponent('شعر'),1],['خواطر','/search/label/'+encodeURIComponent('خواطر'),1]];
 var SPEC=['مقالات','شعر','خواطر','رحلة للعوالم السبعة','بوابة العوالم','حكايات لم تُحكى','الساعة الملعونة','مذكرات عادل مرسي','من ملفات سرية','نوفيلات'];
@@ -133,9 +114,8 @@ if(t){var w=t.parentNode,on=!w.classList.contains('open');closeAll();if(on){w.cl
 var gb=e.target.closest?e.target.closest('button.wmam-gt'):null;
 if(gb){var grp=gb.parentNode.parentNode,op=!grp.classList.contains('open');grp.classList.toggle('open',op);gb.setAttribute('aria-expanded',op?'true':'false');e.preventDefault();return}
 if(!(e.target.closest&&e.target.closest('.wmam-p'))){closeAll();return}
-if(e.target.closest('a')){var dr=document.getElementById('dr');if(dr&&dr.contains(e.target))document.body.classList.remove('dopen')}
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();document.body.classList.remove('dopen')}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll()}});
 })();
 //]]>
 ;
