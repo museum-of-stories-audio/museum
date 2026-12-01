@@ -1,4 +1,12 @@
 (function(){
+/* avatar guard: the stored founder avatar carries his full name; every avatar shows the clean seal instead */
+var AVB='/avatars/40f5d802-9e21-4b4d-9078-bba1cf23fc06/';
+function avg(i){var u=i.getAttribute&&i.getAttribute('src');if(u&&u.indexOf(AVB)>-1){i.setAttribute('src','seal.svg');i.removeAttribute('srcset')}}
+function avs(r){if(!r)return;if(r.tagName=='IMG')avg(r);if(r.querySelectorAll)[].forEach.call(r.querySelectorAll('img'),avg)}
+try{var mo=new MutationObserver(function(ms){ms.forEach(function(m){if(m.type=='attributes')avg(m.target);else[].forEach.call(m.addedNodes,avs)})});mo.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']})}catch(e){}
+try{var wu=localStorage.getItem('wm_avu');if(wu&&wu.indexOf(AVB)>-1)localStorage.setItem('wm_avu','seal.svg')}catch(e){}
+})();
+(function(){
 var SN={clock:'الساعة الملعونة',untold:'حكايات لم تُحكى',worlds:'رحلة للعوالم السبعة',gate:'بوابة العوالم',adil:'مذكرات عادل مرسي',files:'من ملفات سرية',justice:'قصة العدل'};
 /* تصنيفات وحالة مبدئية للمراجعة */
 var SM={worlds:{t:['الفانتازيا', 'المغامرة', 'الفلسفة'],s:'مكتملة'},gate:{t:['الفانتازيا', 'المغامرة'],s:'مستمرة'},clock:{t:['الخيال العلمي', 'المغامرة', 'الرعب'],s:'مكتملة'},untold:{t:['الأدب الاجتماعي', 'الأدب النفسي', 'الفانتازيا'],s:'مستمرة'},adil:{t:['الأدب النفسي', 'الغموض'],s:'مستمرة'},files:{t:['الإثارة', 'الغموض'],s:'مستمرة'},justice:{t:['الإثارة', 'الأدب الاجتماعي'],s:'مستمرة'}};
