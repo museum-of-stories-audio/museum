@@ -359,6 +359,7 @@ var PUB=window.PUBLISHER_ONLY!==false;
 if(h=='founder'){aoFounder();return}
 if(!LS.getItem('wm_uid')&&h=='library'){location.replace('#/lib');return}
 if(!LS.getItem('wm_uid')&&h=='random'){if(window.RD&&RD.dice)RD.dice();else location.replace('#/lib');return}
+if(!LS.getItem('wm_uid')&&h=='series'){var sk=(location.hash.replace('#/','').split('/')[1]||'').split('?')[0];location.replace(SN[sk]?'#/w/'+encodeURIComponent(sk):'#/cats');return}
 if(!LS.getItem('wm_uid')){if(PUB&&window.REDIRECT_VISITORS===true&&window.BLOG_URL&&h!='join'&&h!='login'){location.replace(window.BLOG_URL);return}aoLogin(h=='join');return}
 if(h=='post'){pfCompose();return}
 if(PUB&&h!='profile'&&h!='add'&&h!='publishers'&&!(h=='review'&&aoIsAdm())){h='profile';history.replaceState(null,'','#/profile')}
