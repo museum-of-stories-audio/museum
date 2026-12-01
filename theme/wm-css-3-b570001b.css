@@ -377,3 +377,15 @@ body.ahs #wmd{margin-top:62px}
 #wmlib .i{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line,#ccc)}
 #wmlib .i a{flex:1;min-width:0;padding:12px 2px;color:var(--txt,#222);text-decoration:none;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #wmlib .i button{flex:none;width:36px;height:36px;border:0;background:transparent;color:var(--mut,#777);font-size:20px;cursor:pointer}
+
+.wmx-rc{display:inline-flex;align-items:center;gap:6px;font:800 14px 'Cairo',sans-serif;color:var(--lime,#d4af37);background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.5);border-radius:14px;padding:8px 14px;min-height:44px;cursor:pointer}
+.wmx-rc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.wmx-rc.on{background:var(--lime,#d4af37);color:#1a1206}.wmx-rc.on svg{fill:currentColor}
+.wmx-rc b:empty{display:none}
+.wmx-sr{flex:0 0 100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;direction:rtl}
+.wmx-sv{display:inline-flex;gap:2px;direction:rtl}
+.wmx-sv button{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer;color:var(--lime,#d4af37);opacity:.55}
+.wmx-sv button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.wmx-sv button.on{opacity:1}.wmx-sv button.on svg{fill:currentColor}.wmx-sv button.mine svg{filter:drop-shadow(0 0 3px currentColor)}
+.wmx-sl{font:700 13px 'Cairo',sans-serif;opacity:.85}
+.wmx-sm{flex:0 0 100%;font:700 13px 'Cairo',sans-serif}.wmx-sm:empty{display:none}.wmx-sm a{color:var(--lime,#d4af37)}
