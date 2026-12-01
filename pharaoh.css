@@ -399,3 +399,9 @@ body{min-height:100vh;min-height:100dvh}html[data-th=blog]{background:#4b2268}
 @media(min-width:1000px){
  #rdf{max-width:680px;margin:10px auto 0}
 }
+.rp-cm:empty{display:none}
+.rp-c1{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--ln)}
+.rp-c1b{flex:1;min-width:0}
+.rp-c1b b{display:block;font:700 12.5px Cairo,sans-serif;color:var(--tx)}
+.rp-c1b small{display:block;font:500 11px Cairo,sans-serif;color:var(--mu);margin:1px 0 3px}
+.rp-c1b p{margin:0;font:400 13px/1.7 Cairo,sans-serif;color:var(--tx);opacity:.9}
