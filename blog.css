@@ -133,10 +133,6 @@ html.lt .later-panel .li:hover{background:#f3ead0}
 .comments{margin-top:26px;background:#fff;color:#222;border-radius:16px;padding:16px}.pt-static_page .comments,.pt-index .comments{display:none}
 .byline{margin:-4px 0 18px;font-size:15px;color:var(--mut)}.byline a{color:var(--lime);font-weight:700}
 /* ===== color themes + reading mode (v11) ===== */
-html[data-th=midnight]{--bg:#0a1020;--card:#121b30;--card2:#1a2540;--line:#233152;--lime:#6db3ff;--txt:#e6ecf8;--mut:#8d9bb8;--tb:rgba(10,16,32,.94);--g1:#d6eaff;--g3:#2e7bd6;--rgb:109,179,255}
-html[data-th=forest]{--bg:#0b130e;--card:#132019;--card2:#1a2c22;--line:#25382c;--lime:#7fd18b;--txt:#e5f0e8;--mut:#8fa596;--tb:rgba(11,19,14,.94);--g1:#d6f7db;--g3:#3d9a56;--rgb:127,209,139}
-html[data-th=plum]{--bg:#150c14;--card:#22131f;--card2:#2d1a29;--line:#3d2538;--lime:#e58fb8;--txt:#f3e6ee;--mut:#b095a6;--tb:rgba(21,12,20,.94);--g1:#ffd9ea;--g3:#b04a7e;--rgb:229,143,184}
-html[data-th=black]{--bg:#000;--card:#0b0b0b;--card2:#151515;--line:#262626;--txt:#ededed;--tb:rgba(0,0,0,.94);--g1:#fff0a8;--g3:#b8860b;--rgb:212,175,55}
 html.lt[data-th=sepia]{--bg:#f1e4c8;--card:#f8edd6;--card2:#ead9b4;--line:#d9c697;--txt:#3b2f1a;--mut:#7a6a4a;--lime:#8a5a14}
 html.lt[data-th=sepia] .topbar{background:rgba(241,228,200,.95)}
 html[data-th]:not(.lt) .topbar{background:var(--tb)}
