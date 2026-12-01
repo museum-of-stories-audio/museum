@@ -2,7 +2,7 @@
 (function(){
 var ICON={home:'M3 11l9-8 9 8 M5 10v11h5v-7h4v7h5V10',chev:'M14 6l-6 6 6 6',warn:'M12 4 3 20h18z M12 10v4 M12 17.2v.3'};
 function ic(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICON[k]+'"/></svg>'}
-var NAMES={'':'متحف الكتابة',feed:'متحف الكتابة',lib:'المكتبة',cats:'القاعات',quotes:'دفتر اقتباساتي',mine:'مكتبتي',search:'بحث',about:'عن متحف الكتابة',settings:'الإعدادات',rights:'حقوق الملكية',writer:'متحف الكتابة',terms:'الشروط',privacy:'الخصوصية',founder:'المؤسس',publishers:'الناشرون',review:'المراجعة',add:'إضافة محتوى',login:'تسجيل الدخول',join:'إنشاء حساب',w:'العمل',author:'الكاتب',profile:'الملف الشخصي',reset:'تعيين كلمة السر'};
+var NAMES={'':'متحف الكتابة',feed:'متحف الكتابة',lib:'المكتبة',cats:'القاعات',quotes:'دفتر اقتباساتي',mine:'مكتبتي',post:'نشر عمل',search:'بحث',about:'عن متحف الكتابة',settings:'الإعدادات',rights:'حقوق الملكية',writer:'متحف الكتابة',terms:'الشروط',privacy:'الخصوصية',founder:'المؤسس',publishers:'الناشرون',review:'المراجعة',add:'إضافة محتوى',login:'تسجيل الدخول',join:'إنشاء حساب',w:'العمل',author:'الكاتب',profile:'الملف الشخصي',reset:'تعيين كلمة السر'};
 var EMPTY=/فارغ|لا يوجد|لا توجد|لم تبدأ|اكتب حرفين|ليس لديك|لا نتائج|بعد\.?$/;
 var t=0,mo=null,app0=null;
 function seg(){return (location.hash.replace(/^#\/?/,'').split('/')[0]||'').split('?')[0]}
