@@ -1,3 +1,6 @@
+(function(){try{var F=window.fetch,SU='https://injjthjpfjevnlrmezsg.supabase.co/rest/v1/';window.fetch=function(u,o){try{var url=typeof u==='string'?u:(u&&u.url)||'';if((!o||!o.method||o.method==='GET')&&url.indexOf(SU)===0&&/\/rest\/v1\/(published_works|profiles|opinion_types)\?/.test(url)){var k='wmsb:'+url,c=sessionStorage.getItem(k);if(c){var p=JSON.parse(c);if(Date.now()-p.t<300000)return Promise.resolve(new Response(p.b,{status:200,headers:{'Content-Type':'application/json'}}))}return F.apply(this,arguments).then(function(r){if(r.ok){r.clone().text().then(function(b){try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),b:b}))}catch(e){}})}return r})}}catch(e){}return F.apply(this,arguments)}}catch(e){}})();
+
+;
 //<![CDATA[
 (function(){try{var m=location.pathname.split('/');if(!(m.length>3&&/^[0-9]{4}$/.test(m[1])&&/^[0-9]{2}$/.test(m[2])))return;var done=0;
 function run(){if(done)return;var po=document.querySelector('.post-outer')||document;var tt=po.querySelector('h3.post-title,.post-title');var title=tt?tt.textContent.replace(/\s+/g,' ').trim():'';var b=po.querySelector('.post-body');if(!b||!title)return;
