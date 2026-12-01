@@ -357,6 +357,7 @@ if(h=='author'){var an='';try{an=decodeURIComponent(location.hash.replace('#/','
 if(h=='terms'||h=='privacy'){legalView(h);return}
 var PUB=window.PUBLISHER_ONLY!==false;
 if(!LS.getItem('wm_uid')){if(PUB&&window.REDIRECT_VISITORS===true&&window.BLOG_URL&&h!='join'&&h!='login'){location.replace(window.BLOG_URL);return}aoLogin(h=='join');return}
+if(h=='post'){pfCompose();return}
 if(PUB&&h!='profile'&&h!='add'&&h!='publishers'&&!(h=='review'&&aoIsAdm())){h='profile';history.replaceState(null,'','#/profile')}
 if(h=='profile'){var ps2=location.hash.split('/')[2];if(ps2=='edit')aoProfileEdit();else if(ps2=='manage'||!window.WM_FEATURES.profiles)aoProfile();else if(ps2)upProfile(LS.getItem('wm_uid'));else pfSelf();return}
 if(h=='add'||h=='studio'||h=='me'){var hs=location.hash.split('/');if(hs[2]=='part'){aoPart(hs[3]);return}if(h=='add'&&hs[2]=='edit'&&hs[3]){aoEdit(hs[3]);return}aoAdd(hs[2]||'');return}
@@ -483,6 +484,34 @@ function pfSelf(){
  }).catch(function(){});
 }
 
+
+var PFCAT=['ترشيح','رومانسية','فانتازيا','تاريخية','جريمة وتحقيق','خيال علمي','كوميدية','كلاسيكي','كورية','مترجم','اقتباسات'];
+function pfCompose(){
+ var P='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">';
+ app.innerHTML='<div class="pc">'
+  +'<div class="pc-top">'
+   +'<a class="pc-back" href="#/" aria-label="رجوع">'+P+'<path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a>'
+   +'<b class="pc-ttl">ترشيح رواية</b>'
+   +'<button type="button" class="pc-pub" id="pcpub" disabled>نشر</button>'
+  +'</div>'
+  +'<textarea class="pc-body" id="pcbody" placeholder="شارك مراجعتك أو ترشيحك..."></textarea>'
+  +'<div class="pc-imgrow"><label class="pc-imgb">'
+   +'<span class="pc-ic">'+P+'<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-5 4 4 2-2 3 3"/></svg></span>'
+   +'<span class="pc-lbl">اختيار صورة <span id="pcn">(0)</span></span>'
+   +'<span class="pc-chv">'+P+'<path d="M9 6l6 6-6 6"/></svg></span>'
+   +'<input type="file" id="pcf" accept="image/*" multiple hidden>'
+  +'</label></div>'
+  +'<div class="pc-thumbs" id="pcth"></div>'
+  +'<p class="pc-chl">التصنيفات <span>(اختر واحداً أو أكثر)</span></p>'
+  +'<div class="pc-chips" id="pcch">'+PFCAT.map(function(c,i){return '<button type="button" class="pc-chip" data-i="'+i+'"># '+c+'</button>'}).join('')+'</div>'
+ +'</div>';
+ var ta=document.getElementById('pcbody'),pub=document.getElementById('pcpub'),chips=document.getElementById('pcch'),f=document.getElementById('pcf');
+ function sync(){var ok=!!(ta.value||'').trim();pub.disabled=!ok}
+ ta.oninput=sync;sync();
+ chips.onclick=function(e){var b=e.target.closest('.pc-chip');if(b)b.classList.toggle('on')};
+ f.onchange=function(){var n=this.files?this.files.length:0;document.getElementById('pcn').textContent='('+n+')';var th=document.getElementById('pcth'),h='';for(var i=0;i<n;i++){var u=URL.createObjectURL(this.files[i]);h+='<img src="'+u+'" alt="">'}th.innerHTML=h};
+ pub.onclick=function(){var say=window.wmSay||window.toast;if(say)say('النشر لسه مش متوصل — مستني قرار حقول العمل');};
+}
 function aoProfile(){var uid=LS.getItem('wm_uid');
 app.innerHTML='<div class="pf"><div class="pf-cover" id="pfc"></div><div class="pf-avw"><div class="pf-av" id="pfa"><span>👤</span></div></div><div class="pf-body" style="text-align:center"><h2 id="pvn" style="margin:6px 0 0"></h2><div class="note" id="pvu" dir="ltr"></div><p id="pvb" style="white-space:pre-wrap;line-height:1.9;margin:14px 0"></p><div id="pvs" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px"></div><div id="pvnt" style="text-align:right"></div><a class="cp-go" href="#/profile/edit" style="display:block;text-decoration:none;text-align:center;margin-bottom:10px">✏️ تعديل ملفك</a><a class="cp-go" href="#/add" style="display:block;text-decoration:none;text-align:center">✍️ إضافة محتوى</a><h3 style="margin:22px 0 8px;text-align:right">أعمالي</h3><div id="aol" style="text-align:right"></div></div></div>';
 aoList(1);rq('/rest/v1/stories?select=published,rejected&owner_id=eq.'+uid+'&limit=200').then(function(r){var l=Array.isArray(r.j)?r.j:[],e=document.getElementById('pvs');if(!e)return;var pu=l.filter(function(x){return x.published}).length,rj=l.filter(function(x){return!x.published&&x.rejected}).length,pn=l.length-pu-rj;function bx(n,t){return '<div style="border:1px solid #8a6a2a;border-radius:12px;padding:8px 14px;min-width:84px"><b style="font-size:20px;color:#d9b04a">'+n+'</b><div class="note">'+t+'</div></div>'}e.innerHTML=bx(pu,'منشور')+bx(pn,'تحت المراجعة')+bx(rj,'مرفوض')});rq('/rest/v1/review_notices?select=id,title,kind,note,seen,created_at&order=created_at.desc&limit=10').then(function(r){var l=Array.isArray(r.j)?r.j:[],e=document.getElementById('pvnt');if(!e||!l.length)return;e.innerHTML='<h3 style="margin:10px 0 8px">🔔 إشعارات</h3>'+l.map(function(x){return '<div class="cmt" style="'+(x.seen?'':'border-color:#d9b04a')+'"><small>'+String(x.created_at).slice(0,10)+'</small><p style="margin:4px 0">'+(x.kind=='approved'?'✓ قُبل عملك «'+esc(x.title)+'» ونُشر':'✗ عملك «'+esc(x.title)+'» رُفض'+(x.note?'. السبب: '+esc(x.note):''))+'</p></div>'}).join('');if(l.some(function(x){return!x.seen}))rq('/rest/v1/review_notices?seen=eq.false',{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({seen:true})}).then(function(){var c=document.getElementById('aonc');if(c)c.textContent=''})});document.getElementById('pvn').textContent=LS.getItem('wm_name')||'';
