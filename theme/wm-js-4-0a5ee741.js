@@ -116,13 +116,7 @@ var svB=mk(SV+'><path d="M6 3h12v18l-6-4-6 4z"/></svg>','احفظ مكانك');
 svB.onclick=function(){if(window.wmSavePlace)wmSavePlace()};
 bw.insertBefore(svB,lb);
 var hmB=document.createElement('a');hmB.className='bmkbtn hmsep';hmB.href='/';hmB.setAttribute('aria-label','الرئيسية');hmB.title='الرئيسية';hmB.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span class="wl">الرئيسية</span>';bw.insertBefore(hmB,lb);
-var fabW=document.createElement('div');fabW.className='bmk-fabw';
-var fab=document.createElement('button');fab.type='button';fab.className='bmkbtn bmk-fab';fab.setAttribute('aria-label','أدواتك');fab.title='أدواتك';
-fab.innerHTML='<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-2 2.5-2.5z"/></svg><span class="wl">الأدوات</span>';
-fab.onclick=function(e){e.stopPropagation();bw.classList.toggle('open')};
-document.addEventListener('click',function(e){if(!bw.contains(e.target))bw.classList.remove('open')});
-var cap=document.createElement('span');cap.className='bmk-cap';cap.textContent='أدواتك هنا';
-fabW.appendChild(cap);fabW.appendChild(fab);bw.appendChild(fabW);bw.appendChild(hmB);
+bw.appendChild(hmB);
 })();
 //]]>
 ;
