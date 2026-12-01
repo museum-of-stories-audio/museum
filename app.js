@@ -200,7 +200,7 @@ if(t.length<2){m.textContent='اكتب العنوان';return}if(b.length<200){m
 if(f&&['image/jpeg','image/png','image/webp'].indexOf(f.type)<0){m.textContent='الغلاف: JPG أو PNG أو WebP';return}if(a&&a.size>25e6){m.textContent='الصوت أكبر من ٢٥ ميجا';return}if(a&&['audio/mpeg','audio/mp4','audio/x-m4a','audio/ogg','audio/wav'].indexOf(a.type)<0){m.textContent='الصوت: MP3 أو M4A';return}
 var btn=this;btn.disabled=true;m.textContent='جارٍ الرفع…';
 Promise.all([f?sealCover(f).then(function(bl){return subUp(bl,'cover.jpg','image/jpeg')}):null,a?subUp(a,'audio'+(a.type=='audio/mpeg'?'.mp3':'.m4a'),a.type):null]).then(function(u){return rq('/rest/v1/submissions',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:LS.getItem('wm_uid'),author_name:dn(),title:t,body:b,cat:c,cover_url:u[0],audio_url:u[1]})})}).then(function(r){btn.disabled=false;if(!r.ok){m.textContent=(r.j&&/too many/.test(JSON.stringify(r.j)))?'لديك ٥ طلبات قيد المراجعة، انتظر النتيجة':'تعذر الإرسال، حاول مرة أخرى';return}document.getElementById('st').value='';document.getElementById('sb').value='';m.textContent='أُرسل للمراجعة ✓';mySubs()}).catch(function(){btn.disabled=false;m.textContent='تعذر رفع الملف'})}}
-function reviewView(){if(LS.getItem('wm_admin')!='1'){home();return}app.innerHTML='<h2>مراجعة الطلبات</h2><p class="note">جارٍ التحميل…</p>';rq('/rest/v1/submissions?select=*&status=eq.pending&order=created_at.asc&limit=50').then(function(r){var l=r.j||[];if(!l.length){app.innerHTML='<h2>مراجعة الطلبات</h2><p class="note">لا توجد طلبات معلقة ✓</p>';return}app.innerHTML='<h2>مراجعة الطلبات ('+l.length+')</h2>'+l.map(function(x){return '<div class="cmt" data-id="'+x.id+'"><div class="ch"><b>'+esc(x.title)+'</b><small>'+esc(x.author_name)+' · '+CATN[x.cat]+' · '+ago(x.created_at)+'</small></div>'+(x.cover_url?'<img class="cover" src="'+esc(x.cover_url)+'" alt="">':'')+(x.audio_url?'<audio controls preload="none" src="'+esc(x.audio_url)+'"></audio>':'<p class="note">بدون صوت</p>')+'<div class="cb" style="max-height:260px;overflow:auto">'+esc(x.body)+'</div><input type="text" class="rn" maxlength="500" placeholder="ملاحظة للكاتب (مطلوبة عند الرفض)"><div class="ca"><button data-ok="'+x.id+'">قبول ونشر</button><button data-no="'+x.id+'">رفض</button></div></div>'}).join('');
+function reviewView(){if(LS.getItem('wm_admin')!='1'){home();return}app.innerHTML='<h2>مراجعة الطلبات</h2><p class="note">جارٍ التحميل…</p>';rq('/rest/v1/submissions?select=*&status=eq.pending&order=created_at.asc&limit=50').then(function(r){var l=r.j||[];if(!l.length){app.innerHTML='<h2>مراجعة الطلبات</h2><p class="note">لا توجد طلبات معلقة ✓</p>';return}app.innerHTML='<h2>مراجعة الطلبات ('+l.length+')</h2>'+l.map(function(x){return '<div class="cmt" data-id="'+x.id+'"><div class="ch"><b>'+esc(x.title)+'</b><small>'+esc(x.author_name)+' · '+(CATN[x.cat]||x.cat)+' · '+ago(x.created_at)+'</small></div>'+(x.cover_url?'<img class="cover" src="'+esc(x.cover_url)+'" alt="">':'')+(x.audio_url?'<audio controls preload="none" src="'+esc(x.audio_url)+'"></audio>':'<p class="note">بدون صوت</p>')+'<div class="cb" style="max-height:260px;overflow:auto">'+esc(x.body)+'</div><input type="text" class="rn" maxlength="500" placeholder="ملاحظة للكاتب (مطلوبة عند الرفض)"><div class="ca"><button data-ok="'+x.id+'">قبول ونشر</button><button data-no="'+x.id+'">رفض</button></div></div>'}).join('');
 function act(id,st,card){var note=card.querySelector('.rn').value.trim();if(st=='rejected'&&!note){wmSay('اكتب ملاحظة للكاتب');return}rq('/rest/v1/submissions?id=eq.'+id+'&status=eq.pending',{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:st,note:note,reviewed_at:new Date().toISOString()})}).then(function(r){if(!r.ok){wmSay('تعذر التنفيذ');return}loadSubs().then(reviewView)})}
 app.querySelectorAll('[data-ok]').forEach(function(k){k.onclick=function(){act(k.dataset.ok,'approved',k.closest('.cmt'))}});app.querySelectorAll('[data-no]').forEach(function(k){k.onclick=function(){act(k.dataset.no,'rejected',k.closest('.cmt'))}})})}
 function route(){window.onscroll=null;scrollTo(0,0);var h=location.hash.replace('#/','').split('/');updNav();
@@ -485,32 +485,71 @@ function pfSelf(){
 }
 
 
-var PFCAT=['ترشيح','رومانسية','فانتازيا','تاريخية','جريمة وتحقيق','خيال علمي','كوميدية','كلاسيكي','كورية','مترجم','اقتباسات'];
+var PFTYPES=[['novella','📚','نوفيلا'],['story','📖','قصة'],['diwan','📜','ديوان شعر'],['novel','📕','رواية'],['text','✍️','نص'],['poem','🪶','قصيدة'],['article','📰','مقال'],['reflection','💭','خاطرة'],['blog','📝','تدوينة']];
 function pfCompose(){
- var P='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">';
+ var P='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
  app.innerHTML='<div class="pc">'
   +'<div class="pc-top">'
    +'<a class="pc-back" href="#/" aria-label="رجوع">'+P+'<path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></a>'
-   +'<b class="pc-ttl">ترشيح رواية</b>'
+   +'<b class="pc-ttl">نشر عمل</b>'
    +'<button type="button" class="pc-pub" id="pcpub" disabled>نشر</button>'
   +'</div>'
-  +'<textarea class="pc-body" id="pcbody" placeholder="شارك مراجعتك أو ترشيحك..."></textarea>'
+  +'<input type="text" class="pc-tin" id="pctitle" maxlength="120" placeholder="عنوان العمل">'
   +'<div class="pc-imgrow"><label class="pc-imgb">'
    +'<span class="pc-ic">'+P+'<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-5 4 4 2-2 3 3"/></svg></span>'
-   +'<span class="pc-lbl">اختيار صورة <span id="pcn">(0)</span></span>'
+   +'<span class="pc-lbl">غلاف العمل <span id="pcn">(0)</span></span>'
    +'<span class="pc-chv">'+P+'<path d="M9 6l6 6-6 6"/></svg></span>'
-   +'<input type="file" id="pcf" accept="image/*" multiple hidden>'
+   +'<input type="file" id="pcf" accept="image/jpeg,image/png,image/webp" hidden>'
   +'</label></div>'
   +'<div class="pc-thumbs" id="pcth"></div>'
-  +'<p class="pc-chl">التصنيفات <span>(اختر واحداً أو أكثر)</span></p>'
-  +'<div class="pc-chips" id="pcch">'+PFCAT.map(function(c,i){return '<button type="button" class="pc-chip" data-i="'+i+'"># '+c+'</button>'}).join('')+'</div>'
+  +'<p class="pc-chl">نوع العمل <span>(اختر واحداً)</span></p>'
+  +'<div class="pc-chips" id="pctypes">'+PFTYPES.map(function(c,i){return '<button type="button" class="pc-chip pc-tp" data-k="'+c[0]+'"><i>'+c[1]+'</i><span>'+c[2]+'</span></button>'}).join('')+'</div>'
+  +'<div id="pcf2"></div>'
+  +'<p class="pc-m" id="pcm"></p>'
  +'</div>';
- var ta=document.getElementById('pcbody'),pub=document.getElementById('pcpub'),chips=document.getElementById('pcch'),f=document.getElementById('pcf');
- function sync(){var ok=!!(ta.value||'').trim();pub.disabled=!ok}
- ta.oninput=sync;sync();
- chips.onclick=function(e){var b=e.target.closest('.pc-chip');if(b)b.classList.toggle('on')};
- f.onchange=function(){var n=this.files?this.files.length:0;document.getElementById('pcn').textContent='('+n+')';var th=document.getElementById('pcth'),h='';for(var i=0;i<n;i++){var u=URL.createObjectURL(this.files[i]);h+='<img src="'+u+'" alt="">'}th.innerHTML=h};
- pub.onclick=function(){var say=window.wmSay||window.toast;if(say)say('النشر لسه مش متوصل — مستني قرار حقول العمل');};
+ var ti=document.getElementById('pctitle'),pub=document.getElementById('pcpub'),types=document.getElementById('pctypes'),f=document.getElementById('pcf'),msg=document.getElementById('pcm');
+ var cur='',parts=[{t:'',b:''}],C=null;
+ function say(x){msg.textContent=x||''}
+ function val(id){var e=document.getElementById(id);return e?e.value:''}
+ function cap(){var ps=document.querySelectorAll('.pc-pb');if(!ps.length)return;var ts=document.querySelectorAll('.pc-pt');parts=[];[].forEach.call(ps,function(x,i){parts.push({t:ts[i]?ts[i].value:'',b:x.value})})}
+ function bodyText(){if(C&&C.parts){cap();return parts.map(function(x){return (x.t?'## '+x.t+'\n':'')+x.b}).filter(function(x){return x.replace(/^## .*$/m,'').trim()}).join('\n\n')}return val('pcbody')}
+ function sync(){var ok=!!(ti.value||'').trim()&&!!(bodyText()||'').trim();pub.disabled=!ok}
+ function partRow(x,i){return '<div class="pc-part"><b class="pc-pn">'+(C?C.pl:'الجزء')+' '+(i+1)+'</b><input type="text" class="pc-tin pc-pt" maxlength="100" value="'+esc(x.t||'')+'" placeholder="عنوان '+(C?C.pl:'الجزء')+' (اختياري)"><textarea class="pc-body pc-pb" placeholder="نص '+(C?C.pl:'الجزء')+'…">'+esc(x.b||'')+'</textarea></div>'}
+ function fields(){
+  var box=document.getElementById('pcf2');if(!box)return;
+  if(C&&C.parts){
+   box.innerHTML='<div class="pc-parts">'+parts.map(function(x,i){return partRow(x,i)}).join('')+'</div><div class="pc-prow"><button type="button" class="pc-rb" id="pcadd">＋ إضافة '+C.pl+'</button><button type="button" class="pc-rb pc-rd" id="pcdel">حذف آخر '+C.pl+'</button></div>';
+   [].forEach.call(box.querySelectorAll('.pc-pb'),function(x){x.oninput=sync});
+   var add=document.getElementById('pcadd'),del=document.getElementById('pcdel');
+   add.onclick=function(){cap();if(parts.length>=(C.parts||30)){say('الحد الأقصى '+C.parts+' '+C.pl);return}parts.push({t:'',b:''});fields();say('')};
+   del.onclick=function(){cap();if(parts.length<2){say('لازم '+C.pl+' واحد على الأقل');return}parts.pop();fields();say('')};
+  }else{
+   box.innerHTML='<textarea class="pc-body" id="pcbody" placeholder="اكتب نص العمل هنا...">'+esc((parts[0]&&parts[0].b)||'')+'</textarea>';
+   document.getElementById('pcbody').oninput=sync;
+  }
+  sync();
+ }
+ types.onclick=function(e){var b=e.target.closest('.pc-tp');if(!b)return;var k=b.getAttribute('data-k');if(k===cur)return;cap();cur=k;C=TY[k];[].forEach.call(types.children,function(x){x.classList.toggle('on',x===b)});parts=[{t:'',b:''}];fields();say('')};
+ ti.oninput=sync;
+ f.onchange=function(){var n=this.files?this.files.length:0;document.getElementById('pcn').textContent='('+n+')';document.getElementById('pcth').innerHTML=n?'<img src="'+URL.createObjectURL(this.files[0])+'" alt="">':''};
+ pub.onclick=function(){
+  var t=(ti.value||'').trim(),b=(bodyText()||'').trim();
+  if(t.length<2){say('اكتب عنوان العمل');return}
+  if(!cur){say('اختر نوع العمل');return}
+  var mn=(C&&C.min)||50;
+  if(b.length<mn){say('النص قصير — '+mn+' حرف على الأقل');return}
+  var cv=f.files&&f.files[0];
+  if(cv&&['image/jpeg','image/png','image/webp'].indexOf(cv.type)<0){say('الغلاف: JPG أو PNG أو WebP');return}
+  pub.disabled=true;say('جارٍ الإرسال…');
+  function send(cov){return rq('/rest/v1/submissions',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:LS.getItem('wm_uid'),author_name:dn(),title:t,body:b,cat:cur,cover_url:cov||null,audio_url:null})})}
+  Promise.all([cv?sealCover(cv).then(function(bl){return subUp(bl,'cover.jpg','image/jpeg')}):null]).then(function(u){return send(u[0])}).then(function(r){
+   pub.disabled=false;
+   if(!r.ok){say((r.j&&/too many/.test(JSON.stringify(r.j)))?'لديك ٥ طلبات قيد المراجعة، انتظر النتيجة':'تعذر الإرسال، حاول مرة أخرى');return}
+   say('أُرسل للمراجعة ✓');var s2=window.wmSay||window.toast;if(s2)s2('أُرسل للمراجعة ✓');
+   ti.value='';f.value='';document.getElementById('pcn').textContent='(0)';document.getElementById('pcth').innerHTML='';cur='';C=null;parts=[{t:'',b:''}];[].forEach.call(types.children,function(x){x.classList.remove('on')});document.getElementById('pcf2').innerHTML='';sync();
+   setTimeout(function(){location.hash='#/profile'},900);
+  }).catch(function(){pub.disabled=false;say('تعذر رفع الغلاف')});
+ };
 }
 function aoProfile(){var uid=LS.getItem('wm_uid');
 app.innerHTML='<div class="pf"><div class="pf-cover" id="pfc"></div><div class="pf-avw"><div class="pf-av" id="pfa"><span>👤</span></div></div><div class="pf-body" style="text-align:center"><h2 id="pvn" style="margin:6px 0 0"></h2><div class="note" id="pvu" dir="ltr"></div><p id="pvb" style="white-space:pre-wrap;line-height:1.9;margin:14px 0"></p><div id="pvs" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px"></div><div id="pvnt" style="text-align:right"></div><a class="cp-go" href="#/profile/edit" style="display:block;text-decoration:none;text-align:center;margin-bottom:10px">✏️ تعديل ملفك</a><a class="cp-go" href="#/add" style="display:block;text-decoration:none;text-align:center">✍️ إضافة محتوى</a><h3 style="margin:22px 0 8px;text-align:right">أعمالي</h3><div id="aol" style="text-align:right"></div></div></div>';
