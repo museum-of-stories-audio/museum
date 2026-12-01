@@ -356,13 +356,15 @@ if(window.WM_FEATURES.profiles&&h=='u'){upProfile(location.hash.split('/')[2]);r
 if(h=='author'){var an='';try{an=decodeURIComponent(location.hash.replace('#/','').split('/').slice(1).join('/').split('?')[0])}catch(e){}document.body.classList.add('apponly');loadSubs().then(function(){if(!window.WM_FEATURES.profiles||an==MAIN||an=='متحف الكتابة'){authorView(an);return}var here=location.hash;rq('/rest/v1/profiles?select=user_id&display_name=eq.'+encodeURIComponent(an)+'&limit=2').then(function(r){if(location.hash!==here)return;if(r.ok&&r.j&&r.j.length===1)upProfile(r.j[0].user_id);else authorView(an)})});return}
 if(h=='terms'||h=='privacy'){legalView(h);return}
 var PUB=window.PUBLISHER_ONLY!==false;
+if(h=='founder'){aoFounder();return}
+if(!LS.getItem('wm_uid')&&h=='library'){location.replace('#/lib');return}
+if(!LS.getItem('wm_uid')&&h=='random'){if(window.RD&&RD.dice)RD.dice();else location.replace('#/lib');return}
 if(!LS.getItem('wm_uid')){if(PUB&&window.REDIRECT_VISITORS===true&&window.BLOG_URL&&h!='join'&&h!='login'){location.replace(window.BLOG_URL);return}aoLogin(h=='join');return}
 if(h=='post'){pfCompose();return}
 if(PUB&&h!='profile'&&h!='add'&&h!='publishers'&&!(h=='review'&&aoIsAdm())){h='profile';history.replaceState(null,'','#/profile')}
 if(h=='profile'){var ps2=location.hash.split('/')[2];if(ps2=='edit')aoProfileEdit();else if(ps2=='manage'||!window.WM_FEATURES.profiles)aoProfile();else if(ps2)upProfile(LS.getItem('wm_uid'));else pfSelf();return}
 if(h=='add'||h=='studio'||h=='me'){var hs=location.hash.split('/');if(hs[2]=='part'){aoPart(hs[3]);return}if(h=='add'&&hs[2]=='edit'&&hs[3]){aoEdit(hs[3]);return}aoAdd(hs[2]||'');return}
 if(h=='review'&&aoIsAdm()){aoReview();return}
-if(h=='founder'){aoFounder();return}
 if(h=='publishers'){aoPub();return}
 aoHome()}
 (function(){function mk(){var b=document.createElement('button');b.type='button';b.id='wmtop';b.setAttribute('aria-label','العودة إلى أعلى الصفحة');b.title='العودة إلى أعلى الصفحة';b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';var st=document.createElement('style');st.textContent='#wmtop{position:fixed;left:14px;z-index:85;width:44px;height:44px;border-radius:14px;border:1px solid var(--ln,#8a6a2a);background:var(--cd,#141414);color:var(--ac,#d4af37);display:none;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}#wmtop.on{display:flex}';document.head.appendChild(st);
