@@ -514,3 +514,15 @@ body{min-height:100vh;min-height:100dvh}html[data-th=blog]{background:#4b2268}
 .bke-rc svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
 .bke-rc.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
 .bke-rc.on svg{fill:currentColor}
+
+/* المعرض: شبكة كروت بعمودين */
+.rd-gh{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 12px}
+.rd-gh h2{margin:0;font:800 20px Cairo,sans-serif;color:var(--ac)}
+.rd-gh span{font:600 12px Cairo,sans-serif;color:var(--mu)}
+.rd-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rd-gc{display:flex;flex-direction:column;background:var(--cd);border:1px solid var(--ln);border-radius:14px;overflow:hidden;color:var(--tx);text-decoration:none}
+.rd-gcv{display:block;aspect-ratio:2/3;overflow:hidden;background:var(--ln)}
+.rd-gcvi{width:100%;height:100%;object-fit:cover;display:block}
+.rd-gt{display:block;padding:8px 10px 0;font:800 13px/1.5 Cairo,sans-serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rd-ga{padding:2px 10px 0;font:600 11px Cairo,sans-serif;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-gk{padding:2px 10px 10px;font:700 10.5px Cairo,sans-serif;color:var(--ac)}
