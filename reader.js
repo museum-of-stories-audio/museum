@@ -179,6 +179,7 @@ function fs(){return Math.min(30,Math.max(14,parseInt(LS.getItem('wm_fs'))||18))
 function bkd(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');if(!m)return iso||'';var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];return ar(+m[3])+' '+M[+m[2]-1]+' '+ar(m[1])}
 var RXN={like:['👍','أعجبني'],love:['❤️','حبيته'],haha:['😂','هههه'],wow:['😮','مذهل'],sad:['😢','حزين'],angry:['😡','غاضب']};
 function bkago(t){var s=(Date.now()-new Date(t))/1000;if(s<60)return 'الآن';if(s<3600)return 'من '+ar(Math.floor(s/60))+' د';if(s<86400)return 'من '+ar(Math.floor(s/3600))+' س';return 'من '+ar(Math.floor(s/86400))+' يوم'}
+function wmTagBlocks(bl){bl=(bl||[]).slice();var T='#متحف_الكتابة';if(!bl.length||bl[bl.length-1].indexOf(T)<0)bl.push(T);return bl}
 /* ---- تحميل القصة PDF (يُرسم النص بمحرك المتصفح فيطلع العربي سليم) ---- */
 function wmPdfBuild(p,onP){var PW=1240,PH=1754,M=130,FS=40,LH=76,IW=PW-2*M,FF=(getComputedStyle(document.body).fontFamily||'serif');
 var pages=[],MUS='متحف الكتابة';
@@ -197,7 +198,7 @@ x.fillStyle='#d9b45f';x.font='500 44px '+fam;y+=30;x.fillText(p.au||MUS,PW/2,y);
 x.fillStyle='#b9b09a';x.font='400 32px '+fam;x.fillText(bkd(p.date),PW/2,y+70);
 x.fillStyle='#d9b45f';x.fillRect(PW/2-60,PH-190,120,3);x.font='400 30px '+fam;x.fillText(MUS,PW/2,PH-120);
 pages.push(P.c);
-var blocks=(p.blocks&&p.blocks.length?p.blocks:[p.txt||'']).filter(Boolean),Q=mk(),qy=M+20,pg=1;
+var blocks=wmTagBlocks(p.blocks&&p.blocks.length?p.blocks:[p.txt||'']).filter(Boolean),Q=mk(),qy=M+20,pg=1;
 function foot(Z,n){var z=Z.x;z.textAlign='center';z.fillStyle='#8a8272';z.font='400 28px '+fam;z.fillText(MUS+' · '+ar(n),PW/2,PH-70);z.textAlign='right'}
 Q.x.font=FS+'px '+fam;
 blocks.forEach(function(b){Q.x.font=FS+'px '+fam;var ls=wrap(Q.x,b,IW);ls.forEach(function(l){if(qy>PH-M-60&&pages.length<250){foot(Q,++pg);pages.push(Q.c);Q=mk();qy=M+20}Q.x.font=FS+'px '+fam;Q.x.fillStyle='#24211b';Q.x.fillText(l,PW-M,qy);qy+=LH});qy+=LH*.45});
@@ -231,7 +232,7 @@ var h='<div class="rd-w rd-bk">'+
 (p.audio&&p.audio.url?'<div class="bk-aud"><button type="button" class="bk-ab" id="bkab">🎧 اسمع القصة</button><div class="bk-audp" id="bkap"><small>قراءة صوتية للقصة</small><audio controls preload="none" src="'+esc(p.audio.url)+'"></audio></div></div>':'')+
 '<div class="wbwrap" id="wbwrap"><div class="wbgo2">اضغط أو اسحب للقراءة ◂</div>'+
 '<div class="wbtop"><button type="button" class="wbfp" aria-label="تكبير الخط">أ+</button><button type="button" class="wbpv" aria-label="السابقة">&rarr;</button><span class="wbcnt">الغلاف</span><button type="button" class="wbnx" aria-label="التالية">&larr;</button><button type="button" class="wbfm" aria-label="تصغير الخط">أ−</button></div>'+
-'<div class="wb" id="wb" data-p="0"><div class="wbv" id="wbv"><div class="wbcover"><img alt="" decoding="async" src="'+esc(covS)+'" data-o="'+esc(covU)+'" onerror="var o=this.dataset.o;if(o&&this.src!==o){this.src=o}else{this.onerror=null;this.src=\'seal.webp\'}"><button type="button" class="wbres" style="display:none"></button></div><div class="wbpg"><div class="wbrh">'+esc(p.title)+'</div><div class="wbcol"><div class="wbin">'+(p.blocks||[]).map(function(b){return '<p>'+esc(b)+'</p>'}).join('')+'</div></div><div class="wbpn"></div></div></div><button type="button" class="wbrib" aria-label="احفظ مكاني" title="احفظ مكاني"></button></div></div>'+
+'<div class="wb" id="wb" data-p="0"><div class="wbv" id="wbv"><div class="wbcover"><img alt="" decoding="async" src="'+esc(covS)+'" data-o="'+esc(covU)+'" onerror="var o=this.dataset.o;if(o&&this.src!==o){this.src=o}else{this.onerror=null;this.src=\'seal.webp\'}"><button type="button" class="wbres" style="display:none"></button></div><div class="wbpg"><div class="wbrh">'+esc(p.title)+'</div><div class="wbcol"><div class="wbin">'+wmTagBlocks(p.blocks).map(function(b){return '<p>'+esc(b)+'</p>'}).join('')+'</div></div><div class="wbpn"></div></div></div><button type="button" class="wbrib" aria-label="احفظ مكاني" title="احفظ مكاني"></button></div></div>'+
 '<section class="bk-eng"><div class="bke-top">'+
  '<button type="button" class="bke-lk" id="bkelk" aria-label="إعجاب">'+PSV+'<path d="M12 20s-7-4.5-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.5-7 9-7 9z"/></svg><b id="bkelc">٠</b></button>'+
  (p.pub&&p.au&&p.au!='متحف الكتابة'?'<button type="button" class="bke-fl" id="bkefl">متابعة (<b id="bkefc">٠</b>)</button>':'<span></span>')+
