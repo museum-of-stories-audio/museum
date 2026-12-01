@@ -22,10 +22,10 @@ var sh=it.querySelector('.share');
 var sb=document.createElement('div');sb.className='subs';sb.innerHTML='<b>لا تفوّت جديد المتحف</b><p>تابع القصص الجديدة أول بأول</p><a class="sbtn" href="https://chat.whatsapp.com/I1VB3XGnd0JIbYiJ6ZrX8R?s=cl&p=a&iam=2" target="_blank" rel="noopener">جروب القرّاء على واتساب</a><a class="sbtn" href="/feeds/posts/default" target="_blank">اشتراك RSS</a><a class="sbtn" href="https://www.facebook.com/share/19zT3PAZVv/" target="_blank" rel="noopener">تابعني على فيسبوك</a><a class="sbtn" href="https://www.tiktok.com/@1millionpray" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.1em;height:1.1em;vertical-align:-.2em;margin-inline-end:.4em;fill:currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1 0-5.2c.27 0 .53.04.77.12V9.66a5.7 5.7 0 0 0-.77-.05A5.69 5.69 0 0 0 4.17 15.3a5.69 5.69 0 0 0 11.37 0V8.9a7.3 7.3 0 0 0 4.29 1.38V7.2a4.28 4.28 0 0 1-3.23-1.38z"/></svg>تابعني على تيك توك</a>';
 var anchor=it.querySelector('.pn')||sh;if(anchor)anchor.parentNode.insertBefore(sb,anchor.nextSibling);
 var tg=it.querySelector('.tag');
-if(tg){var lab=tg.textContent.trim();var x=new XMLHttpRequest();x.open('GET','/feeds/posts/default/-/'+encodeURIComponent(lab)+'?alt=json&max-results=50');x.onload=function(){try{
+if(tg){var lab=tg.textContent.trim();var x=new XMLHttpRequest();x.open('GET','/feeds/posts/summary/-/'+encodeURIComponent(lab)+'?alt=json&max-results=50');x.onload=function(){try{
 var e=JSON.parse(x.responseText).feed.entry||[],cur=location.pathname,all=[];
 e.forEach(function(p){var lk=p.link.filter(function(k){return k.rel=='alternate'})[0];var l=lk?lk.href:'';if(!l)return;
-var im=(p.content&&p.content.$t.match(/<img[^>]+src="([^"]+)"/)||[])[1];
+var im=(p['media$thumbnail']&&p['media$thumbnail'].url)||(p.summary&&p.summary.$t.match(/<img[^>]+src="([^"]+)"/)||[])[1];
 var path=l.replace(/^https?:\/\/[^\/]+/,'').split('?')[0];
 var cov=(window.WMCV&&window.WMCV[path])||im;
 all.push({l:l,t:p.title.$t,im:cov,pub:Date.parse(p.published&&p.published.$t)||0})});
@@ -147,7 +147,7 @@ var SV='<svg viewBox="0 0 24 24"';
 var it=document.querySelector('.pt-item .post-outer');if(!it)return;
 var body=it.querySelector('.post-body');if(!body)return;
 var KEY='wm_rdp',P={s:1.3,l:2.2,w:41,f:'n'};try{var sv=JSON.parse(localStorage.getItem(KEY));if(sv)for(var k in sv)P[k]=sv[k]}catch(e){}
-var FONTS={c:["'Cairo',Tahoma,sans-serif",'\u0643\u064A\u0631\u0648',null],n:["'Noto Naskh Arabic','Cairo',serif",'\u0646\u0633\u062E','Noto+Naskh+Arabic:wght@400;600'],a:["'Amiri','Noto Naskh Arabic',serif",'\u0623\u0645\u064A\u0631\u064A','Amiri:wght@400;700']};
+var FONTS={c:["'Cairo',Tahoma,sans-serif",'\u0643\u064A\u0631\u0648',null],n:["'Noto Naskh Arabic','Cairo',serif",'\u0646\u0633\u062E','Noto+Naskh+Arabic:wght@400'],a:["'Amiri','Noto Naskh Arabic',serif",'\u0623\u0645\u064A\u0631\u064A','Amiri:wght@400;700']};
 var loaded={};
 function loadF(k){var f=FONTS[k];if(!f||!f[2]||loaded[k])return;loaded[k]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f[2]+'&display=swap';document.head.appendChild(l)}
 function apply(){root.style.setProperty('--rs',P.s);root.style.setProperty('--rl',P.l);root.style.setProperty('--rw',P.w+'rem');loadF(P.f);root.style.setProperty('--rf',FONTS[P.f][0]);
@@ -235,7 +235,7 @@ window.__wmDraw=draw}}
 // most read
 if(document.body.classList.contains('pt-index')&&!/\/search\/label\//.test(location.pathname)||location.pathname=='/'){
 var sr=document.querySelector('.series');if(sr&&sr.parentNode.parentNode&&!document.querySelector('.mr')){
-fetch('/feeds/posts/default?alt=json&max-results=30').then(function(r){return r.json()}).then(function(j){var es=(j.feed.entry||[]).map(function(e){var l=e.link.filter(function(k){return k.rel=='alternate'})[0].href;return{t:e.title.$t,l:l,im:((e.content&&e.content.$t.match(/<img[^>]+src="([^"]+)"/))||[])[1]}});if(!es.length)return;
+fetch('/feeds/posts/summary?alt=json&max-results=30').then(function(r){return r.json()}).then(function(j){var es=(j.feed.entry||[]).map(function(e){var l=e.link.filter(function(k){return k.rel=='alternate'})[0].href;return{t:e.title.$t,l:l,im:(e['media$thumbnail']&&e['media$thumbnail'].url)||((e.summary&&e.summary.$t.match(/<img[^>]+src="([^"]+)"/))||[])[1]}});if(!es.length)return;
 return Promise.all(es.map(function(e){return getv(pathOf(e.l)).then(function(n){e.n=n||0;return e})})).then(function(L){L.sort(function(a,b){return b.n-a.n});L=L.slice(0,3);
 var h=L.map(function(e,i){return '<a href="'+e.l+'"><span class="n">'+ar(i+1)+'</span>'+(e.im?'<img loading="lazy" alt="" src="'+WMI(e.im,120)+'"/>':'')+'<span>'+e.t+'<small>'+vt(e.n)+'</small></span></a>'}).join('');
 var d=document.createElement('div');d.className='mr';d.innerHTML='<h2 class="sec">\u0627\u0644\u0623\u0643\u062B\u0631 \u0642\u0631\u0627\u0621\u0629</h2><div class="mrg">'+h+'</div>';sr.parentNode.parentNode.insertBefore(d,sr.parentNode)})}).catch(function(){})}}
