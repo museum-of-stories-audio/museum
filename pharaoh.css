@@ -434,3 +434,25 @@ body{min-height:100vh;min-height:100dvh}html[data-th=blog]{background:#4b2268}
 .pf-qb{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 4px;padding:11px;border:1px solid var(--ln);border-radius:12px;text-decoration:none;color:var(--ac);font:700 13px Cairo,sans-serif}
 .pf-qb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
 @media(min-width:1000px){.pf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* compose: novel recommendation post */
+.pc{max-width:680px;margin:0 auto;padding:2px 12px 26px}
+.pc-top{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+.pc-pub{flex:none;background:#fff;color:#111;border:0;border-radius:22px;padding:9px 22px;font:800 15px Cairo,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.pc-pub:disabled{opacity:.45}
+.pc-ttl{flex:1;text-align:center;font:800 20px Cairo,sans-serif;color:var(--tx)}
+.pc-back{flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--tx);text-decoration:none}
+.pc-body{width:100%;min-height:210px;background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:16px;color:var(--tx);font:500 14px/1.9 Cairo,sans-serif;resize:vertical;box-sizing:border-box}
+.pc-body::placeholder{color:var(--mu)}
+.pc-body:focus{outline:none;border-color:var(--ac)}
+.pc-imgrow{margin:16px 0 0}
+.pc-imgb{display:flex;align-items:center;gap:12px;background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;cursor:pointer}
+.pc-ic{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--tx);background:rgba(255,255,255,.06);border-radius:10px}
+.pc-lbl{flex:1;text-align:right;font:700 14px Cairo,sans-serif;color:var(--tx)}
+.pc-chv{flex:none;display:flex;color:var(--mu)}
+.pc-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pc-thumbs img{width:74px;height:74px;object-fit:cover;border-radius:12px;border:1px solid var(--ln)}
+.pc-chl{margin:22px 2px 10px;text-align:right;font:800 15px Cairo,sans-serif;color:var(--tx)}
+.pc-chl span{font-weight:600;font-size:12.5px;color:var(--mu)}
+.pc-chips{display:flex;flex-wrap:wrap;gap:10px;direction:rtl}
+.pc-chip{background:var(--cd);border:1px solid var(--ln);border-radius:22px;padding:9px 16px;color:var(--tx);font:700 13px Cairo,sans-serif;cursor:pointer}
+.pc-chip.on{background:var(--ac);border-color:var(--ac);color:#1a1206}
