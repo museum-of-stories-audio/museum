@@ -193,6 +193,12 @@ var h='<div class="rd-w rd-bk">'+
 '<div class="wbwrap" id="wbwrap"><div class="wbgo2">اضغط أو اسحب للقراءة ◂</div>'+
 '<div class="wbtop"><button type="button" class="wbfp" aria-label="تكبير الخط">أ+</button><button type="button" class="wbpv" aria-label="السابقة">&rarr;</button><span class="wbcnt">الغلاف</span><button type="button" class="wbnx" aria-label="التالية">&larr;</button><button type="button" class="wbfm" aria-label="تصغير الخط">أ−</button></div>'+
 '<div class="wb" id="wb" data-p="0"><div class="wbv" id="wbv"><div class="wbcover"><img alt="" decoding="async" src="'+esc(covS)+'" data-o="'+esc(covU)+'" onerror="var o=this.dataset.o;if(o&&this.src!==o){this.src=o}else{this.onerror=null;this.src=\'cover-fallback.svg\'}"><button type="button" class="wbres" style="display:none"></button></div><div class="wbpg"><div class="wbrh">'+esc(p.title)+'</div><div class="wbcol"><div class="wbin">'+(p.blocks||[]).map(function(b){return '<p>'+esc(b)+'</p>'}).join('')+'</div></div><div class="wbpn"></div></div></div><button type="button" class="wbrib" aria-label="احفظ مكاني" title="احفظ مكاني"></button></div></div>'+
+'<section class="bk-eng"><div class="bke-top">'+
+ '<button type="button" class="bke-lk" id="bkelk" aria-label="إعجاب">'+PSV+'<path d="M12 20s-7-4.5-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.5-7 9-7 9z"/></svg><b id="bkelc">٠</b></button>'+
+ (p.pub&&p.au&&p.au!='متحف الكتابة'?'<button type="button" class="bke-fl" id="bkefl">متابعة (<b id="bkefc">٠</b>)</button>':'<span></span>')+
+ '</div>'+
+ '<button type="button" class="bke-rv" id="bkerv">'+PSV+'<path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>أضف مراجعتك</button></section>'+
+ '<section class="bk-au" id="bkau"></section>'+
 '<section class="bk-soc"><div class="bk-bar"><button type="button" id="bkcom" aria-label="التعليقات"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/></svg><span id="bkcn"></span></button><button type="button" id="bksh" aria-label="مشاركة"><svg viewBox="0 0 24 24"><path d="M4 13v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6M16 7l-4-4-4 4M12 3v13"/></svg></button><button type="button" id="bkbm" aria-label="حفظ"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></div><div class="wmx"><button type="button" class="wmx-s" id="bklk" aria-label="حلوة">'+SV+'<circle cx="12" cy="12" r="10.5"/><ellipse cx="12" cy="8.6" rx="2.7" ry="3.3"/><path d="M12 11.9V19M8.4 14.2h7.2"/></svg><span>حلوة</span><b id="bklc">٠</b></button><button type="button" class="wmx-o" id="bkop">رأيك</button><button type="button" class="wmx-q" id="bkqt">'+SV+'<path d="M6 3h12v18l-6-4-6 4z"/></svg>اقتباس</button><div class="wmx-p" id="bkpn"></div></div>'+
 '<div class="wmc" id="bkcm"></div></section>'+
 '<div class="bk-sh"><span>شارك:</span><a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(p.title+' '+appUrl)+'">واتساب</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(appUrl)+'">فيسبوك</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(p.title)+'&url='+encodeURIComponent(appUrl)+'">X</a><button type="button" id="bkcp">نسخ الرابط</button></div>'+
@@ -245,6 +251,35 @@ $('bkqt').onclick=function(){var t=window.getSelection?String(window.getSelectio
 var pnl=$('bkpn'),pl=false;
 $('bkop').onclick=function(){if(need())return;pnl.classList.toggle('on');if(pl)return;pl=true;rq2('/rest/v1/opinion_types?select=key,label,kind&order=sort').then(function(r){var l=r.j||[];if(!Array.isArray(l)||!l.length){pnl.innerHTML='<small>تعذر تحميل الآراء.</small>';return}var neg=l.filter(function(o){return o.kind!='positive'&&o.kind!='pos'}),ps=l.filter(function(o){return o.kind=='positive'||o.kind=='pos'});function row(a,c){return a.length?'<div class="wmx-r'+c+'">'+a.map(function(o){var on=op[k+'|'+o.key];return '<button type="button" data-o="'+esc(o.key)+'" class="'+(on?'on':'')+'">'+esc(o.label)+'</button>'}).join('')+'</div>':''}pnl.innerHTML=row(neg,'')+row(ps,' wmx-pr')+'<small>يمكنك اختيار أكثر من رأي وإلغاؤه متى شئت. يصل الرأي إلى الكاتب بأمانة.</small>'}).catch(function(){})};
 pnl.onclick=function(e){var b=e.target.closest('[data-o]');if(!b)return;var key=b.getAttribute('data-o'),id=k+'|'+key,on=!op[id];op[id]=on;LS.setItem('wm_op',JSON.stringify(op));b.classList.toggle('on',on);rpc('work_opinion',{p_key:k,p_reason:key,p_on:on}).catch(function(){})};
+/* ---- لوحة التفاعل وبطاقة الكاتب ---- */
+(function(){
+var eng=$('bkelk');if(!eng)return;
+function syncHeart(on,n){eng.classList.toggle('on',on);if(n!=null){var b=$('bkelc');if(b)b.textContent=ar(n)}}
+if(k){syncHeart(!!lk[k],null);rpc('work_stats',{p_keys:[k],p_vid:vid()}).then(function(r){var s=(r.j||[]).filter(function(x){return x.work_key==k})[0];if(s)syncHeart(!!lk[k],s.likes||0)}).catch(function(){})}
+eng.onclick=function(){if(!k||need())return;var on=!lk[k];lk[k]=on;LS.setItem('wm_lk',JSON.stringify(lk));syncHeart(on,null);var bl=$('bklk');if(bl)bl.classList.toggle('on',on);rpc('work_like',{p_key:k,p_vid:vid(),p_on:on}).then(function(){return rpc('work_stats',{p_keys:[k],p_vid:vid()})}).then(function(r2){var s2=((r2&&r2.j)||[]).filter(function(x){return x.work_key==k})[0];if(s2){syncHeart(on,s2.likes||0);var bc=$('bklc');if(bc)bc.textContent=ar(s2.likes||0)}}).catch(function(){})};
+var rv=$('bkerv');if(rv)rv.onclick=function(){var sc=document.querySelector('.bk-soc');if(sc&&!sc.classList.contains('wmo')){var bc2=$('bkcom');if(bc2)bc2.click()}var e2=$('bkcm');if(e2)e2.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){var f=$('wcb');if(f){try{f.focus({preventScroll:true})}catch(x){f.focus()}}},520)};
+var auEl=$('bkau');
+if(p.pub&&p.au&&p.au!='متحف الكتابة'&&auEl){
+var c=window.WM_CONFIG||{},hd={apikey:c.supabaseAnonKey,Authorization:'Bearer '+c.supabaseAnonKey},SB=c.supabaseUrl;
+fetch(SB+'/rest/v1/published_works?select=user_id&id=eq.'+p.sid,{headers:hd}).then(function(r){return r.json()}).then(function(a){
+var auid=Array.isArray(a)&&a[0]&&a[0].user_id;if(!auid)return;
+rpc('public_profile',{p_id:auid}).then(function(rr){var pf=rr&&rr.j;if(!pf||!pf.found)return;
+var bio=pf.bio||p.bio||'',fc=pf.followers_count||0;
+var bkI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
+var ah='<h3 class="bk-auh">نبذة عن الكاتب</h3><div class="bk-auc"><a class="bk-ava" href="#/author/'+encodeURIComponent(p.au)+'">'+avA(p.au,56)+'</a><div class="bk-aud"><a class="bk-aun" href="#/author/'+encodeURIComponent(p.au)+'">'+esc(pf.display_name||p.au)+'</a>'+(bio?'<p class="bk-aub">'+esc(bio)+'</p><a class="bk-aum" href="#/author/'+encodeURIComponent(p.au)+'">عرض المزيد</a>':'')+'</div></div><div id="bkauw"></div>';
+auEl.innerHTML=ah;
+fetch(SB+'/rest/v1/published_works?select=id,title,kind&user_id=eq.'+auid+'&id=neq.'+p.sid+'&order=published_at.desc&limit=8',{headers:hd}).then(function(r){return r.json()}).then(function(ws){
+ws=Array.isArray(ws)?ws:[];var wEl=$('bkauw');if(!wEl||!ws.length)return;
+var KN={story:'قصة',novella:'رواية',shortnovel:'رواية',diwan:'ديوان',article:'مقالة',reflection:'خاطرة',text:'نص'};
+wEl.innerHTML='<h3 class="bk-auh">أعمال أخرى للكاتب</h3><div class="bk-auw">'+ws.map(function(x){return '<a class="bk-auwi" href="#/read/st-'+x.id+'">'+bkI+'<span>'+esc(x.title)+'</span><small>'+esc(KN[x.kind]||'عمل')+'</small></a>'}).join('')+'</div>'}).catch(function(){});
+var fb=$('bkefl');if(!fb)return;
+var fcEl=$('bkefc');if(fcEl)fcEl.textContent=ar(fc);
+function setFl(on,n){fb.classList.toggle('on',on);fb.innerHTML=(on?'إلغاء المتابعة':'متابعة')+' (<b id="bkefc">'+ar(n!=null?n:fc)+'</b>)'}
+if(LS.getItem('wm_uid')){if(LS.getItem('wm_uid')===auid){fb.style.display='none'}else fetch(SB+'/rest/v1/follows?select=followed_id&follower_id=eq.'+LS.getItem('wm_uid')+'&followed_id=eq.'+auid,{headers:hd}).then(function(r){return r.json()}).then(function(f){setFl(Array.isArray(f)&&f.length>0)}).catch(function(){})}
+fb.onclick=function(){var me2=LS.getItem('wm_uid');if(!me2){LS.setItem('wm_afterlogin',location.hash);wmSay('سجّل الدخول لتتمكن من متابعة الكاتب');location.hash='#/join';return}
+fb.disabled=true;rpc('toggle_follow',{p_target:auid}).then(function(r){fb.disabled=false;var j=r&&r.j;if(!r.ok||!j||!j.ok){wmSay('تعذرت المتابعة. حاول مرة أخرى.');return}setFl(j.following,j.followers)}).catch(function(){fb.disabled=false})};
+}).catch(function(){})}).catch(function(){})}
+})();
 /* ---- ردود الفعل والتعليقات (نفس جدول المدونة) ---- */
 var pid=p.id;
 function soc(){var q=encodeURIComponent(pid);Promise.all([rq2('/rest/v1/likes?select=user_id,kind&post_id=eq.'+q),rq2('/rest/v1/comments?select=id,user_id,body,hidden,parent_id,created_at&post_id=eq.'+q+'&hidden=eq.false&order=created_at.asc&limit=300')]).then(function(a){
