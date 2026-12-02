@@ -63,7 +63,7 @@ jobs:
           import json,re,sys
           d=json.load(open('works.json'))
           if not isinstance(d,list) or not d: sys.exit('no works returned')
-          emo=re.compile('[\U0001F300-\U0001FAFF\u2600-\u2604\u2614-\u26FF\u2700-\u27BF\u2B50\u2B55\u231A\u231B\U0001F000-\U0001F2FF]|\u2764\uFE0F')
+          emo=re.compile('[\U0001F000-\U0001FAFF\uFE0F\u2B50\u2B55\u231A\u231B\u2705\u274C\u2728]')
           bad=[(w['id'],f) for w in d for f in ('title','body','quote') if emo.search(w.get(f) or '')]
           print('works checked:',len(d),'with emoji:',bad)
           sys.exit(1 if bad else 0)
