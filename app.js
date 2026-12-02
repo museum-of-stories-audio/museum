@@ -435,7 +435,7 @@ window.WMRecordRead=function(id,progress){if(!LS.getItem('wm_uid')||!cur())retur
 
 
 function pfSelf(){
- var uid=LS.getItem('wm_uid')||'',nm=LS.getItem('wm_name')||'قارئ',av=LS.getItem('wm_av')||'';
+ var uid=LS.getItem('wm_uid')||'',nm=LS.getItem('wm_name')||'قارئ',av=LS.getItem('wm_avu')||'';
  var P='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
  var E=window.esc||function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
  app.innerHTML='<div class="rd-w">'
