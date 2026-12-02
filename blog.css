@@ -625,6 +625,7 @@ body.apponly .topbar .wrap{display:block}
 .ao-b{min-width:92px;text-align:center;font:700 13px Cairo,sans-serif}
 a.ao-add,button.ao-out{background:#1d1a10;border:1px solid #d4af37;color:#f3d77a;border-radius:999px;padding:7px 10px;cursor:pointer;text-decoration:none}
 body.apponly .ca a{display:none}
+body.apponly #aol .ca a{display:inline-block}
 .ao-pubs{display:grid;gap:10px;max-width:520px;margin:0 auto 16px}
 .ao-pub{display:flex;align-items:center;gap:12px;background:#121212;border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:12px}
 .ao-pub b{flex:1;color:#fff}.ao-pub small{color:#a99f78}
