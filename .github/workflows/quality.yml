@@ -1,0 +1,80 @@
+name: quality
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SITE: https://museum-of-stories-audio.github.io/museum/
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-concurrency 4 --max-retries 2 --accept 200..=299,403,429 --exclude supabase.co --exclude '^file:' ./index.html ./content.json ./README.md
+          fail: false
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: install
+        run: |
+          npm init -y >/dev/null
+          npm i playwright @axe-core/playwright >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: smoke and accessibility (read only)
+        run: |
+          cat > smoke.mjs <<'JS'
+          import { chromium } from 'playwright';
+          import AxeBuilder from '@axe-core/playwright';
+          const SITE = process.env.SITE;
+          const b = await chromium.launch();
+          const p = await (await b.newContext({ viewport: { width: 390, height: 800 }, locale: 'ar-EG' })).newPage();
+          const writes = [];
+          p.on('request', r => { if (r.method() !== 'GET' && !/rpc\/(profile_visit|work_stats)/.test(r.url())) writes.push(r.method() + ' ' + r.url()); });
+          const errs = [];
+          p.on('pageerror', e => errs.push(String(e)));
+          await p.goto(SITE, { waitUntil: 'networkidle' });
+          await p.waitForTimeout(3000);
+          const body = (await p.textContent('body')).trim();
+          if (body.length < 50) throw new Error('home page looks empty');
+          const sw = await p.evaluate(async () => 'serviceWorker' in navigator ? (await navigator.serviceWorker.getRegistrations()).length : -1);
+          console.log('service workers registered:', sw);
+          console.log('page errors:', errs.length, errs.slice(0, 3));
+          const r = await new AxeBuilder({ page: p }).analyze();
+          const bad = r.violations.filter(v => ['serious', 'critical'].includes(v.impact));
+          console.log('axe violations total', r.violations.length, 'serious/critical', bad.length);
+          for (const v of bad) console.log(' -', v.impact, v.id, v.nodes.length + ' nodes');
+          if (writes.length) throw new Error('unexpected write requests: ' + writes.join(', '));
+          await b.close();
+          JS
+          node smoke.mjs
+      - name: no emoji in published works
+        run: |
+          curl -s "https://injjthjpfjevnlrmezsg.supabase.co/rest/v1/published_works?select=id,title,body,quote" -H "apikey: sb_publishable_D-8O_8tb5jj4M01mppyreg_QyCAzd0q" -H "Authorization: Bearer sb_publishable_D-8O_8tb5jj4M01mppyreg_QyCAzd0q" -o works.json
+          python3 - <<'PY'
+          import json,re,sys
+          d=json.load(open('works.json'))
+          if not isinstance(d,list) or not d: sys.exit('no works returned')
+          emo=re.compile('[\U0001F300-\U0001FAFF\u2600-\u2604\u2614-\u26FF\u2700-\u27BF\u2B50\u2B55\u231A\u231B\U0001F000-\U0001F2FF]|\u2764\uFE0F')
+          bad=[(w['id'],f) for w in d for f in ('title','body','quote') if emo.search(w.get(f) or '')]
+          print('works checked:',len(d),'with emoji:',bad)
+          sys.exit(1 if bad else 0)
+          PY
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: ${{ env.SITE }}
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+          runs: 1
