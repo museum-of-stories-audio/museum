@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مؤثرات زرار العشوائي — متحف الكتابة</title>
+<style>
+:root{--bg:#f1e4c8;--card:#f8edd6;--line:#d9c697;--gold:#8a5a14;--gold2:#d9a842;--txt:#3b2f1a;--dice:#8a5a14}
+html.dk{--bg:#1a1206;--card:#2e1f10;--line:#5a4423;--gold:#f2c27a;--gold2:#ffd98a;--txt:#f0e2c8;--dice:#f2c27a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Cairo',Tahoma,sans-serif;min-height:100vh;padding:14px}
+header{text-align:center;margin:6px 0 16px}
+h1{font-size:20px;color:var(--gold);margin-bottom:4px}
+.sub{font-size:13px;opacity:.75}
+.thtoggle{margin-top:10px;background:var(--card);color:var(--gold);border:1.5px solid var(--gold);border-radius:20px;padding:7px 18px;font-family:inherit;font-size:14px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:560px;margin:0 auto}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 8px 12px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;position:relative;overflow:hidden}
+.cell:active{transform:scale(.97)}
+.num{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:50%;background:var(--gold);color:var(--bg);font-weight:700;font-size:14px;margin-bottom:8px;position:relative;z-index:2}
+.stage{height:110px;display:flex;align-items:center;justify-content:center;position:relative}
+.dice{width:64px;height:64px;color:var(--dice);position:relative;z-index:2}
+.dice rect{fill:var(--card);stroke:currentColor;stroke-width:1.7}
+.dice circle{fill:currentColor}
+.name{font-size:14px;font-weight:700;color:var(--gold);margin-top:6px;position:relative;z-index:2}
+.cell.playing .dice{animation:spin 1.3s cubic-bezier(.3,.6,.3,1)}
+@keyframes spin{0%{transform:rotate(0) scale(1)}55%{transform:rotate(720deg) scale(1.12)}75%{transform:rotate(720deg) scale(.93)}100%{transform:rotate(720deg) scale(1)}}
+/* particles */
+.pt{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--gold2);pointer-events:none;z-index:1;animation:fly 1s ease-out forwards}
+.pt.glyph{background:none;font-size:15px;width:auto;height:auto;color:var(--gold2);animation:fly 1.1s ease-out forwards}
+.pt.sand{background:#c9a263;filter:blur(.5px)}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* light trail */
+.trail::before{content:'';position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;border-radius:50%;background:conic-gradient(from 0deg,transparent 60%,var(--gold2));opacity:0;z-index:1}
+.cell.playing .trail::before{animation:trail 1.1s linear}
+@keyframes trail{0%{opacity:.9;transform:rotate(0)}100%{opacity:0;transform:rotate(720deg)}}
+/* glow rings */
+.rings::before,.rings::after{content:'';position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border:2px solid var(--gold2);border-radius:50%;opacity:0;z-index:1}
+.cell.playing .rings::before{animation:ring 1.2s ease-out}
+.cell.playing .rings::after{animation:ring 1.2s .25s ease-out}
+@keyframes ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2)}}
+/* result flash */
+.flash::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,217,138,.9),transparent 65%);opacity:0;z-index:3;pointer-events:none}
+.cell.playing .flash::after{animation:flash .5s 1.05s ease-out}
+@keyframes flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+/* shimmer */
+.shim .dice{overflow:visible}
+.shim::before{content:'';position:absolute;top:0;bottom:0;left:-40%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,235,180,.75),transparent);transform:skewX(-18deg);opacity:0;z-index:3}
+.cell.playing .shim::before{animation:shim 1s .15s ease-in-out}
+@keyframes shim{0%{left:-40%;opacity:1}100%{left:110%;opacity:1}}
+@media (prefers-reduced-motion:reduce){.cell.playing .dice,.cell.playing .trail::before,.cell.playing .rings::before,.cell.playing .rings::after,.cell.playing .flash::after,.cell.playing .shim::before{animation:none!important}}
+footer{text-align:center;font-size:12px;opacity:.6;margin:18px 0 8px}
+</style>
+</head>
+<body>
+<header>
+<h1>متحف الكتابة</h1>
+<div class="sub">مؤثرات النرد — المجموعة التانية — اضغط على أي حجر</div>
+<button class="thtoggle" id="tht" type="button">الثيم الغامق</button>
+</header>
+<div class="grid" id="grid"></div>
+<footer>© متحف الكتابة</footer>
+<script>
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var OPTS=[
+ {n:'شرر ذهبي',fx:'sparks'},
+ {n:'ذيل ضوئي',fx:'trail',cls:'trail'},
+ {n:'حلقات توهج',fx:'rings',cls:'rings'},
+ {n:'غبار الأهرامات',fx:'dust'},
+ {n:'ومضة النتيجة',fx:'flash',cls:'flash'},
+ {n:'دوامة رملية',fx:'swirl'},
+ {n:'لمعة',fx:'shimmer',cls:'shim'},
+ {n:'انفجار هيروغليفي',fx:'glyphs'}
+];
+var DICE='<svg class="dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.6" cy="8.6" r="1.15"/><circle cx="15.4" cy="8.6" r="1.15"/><circle cx="12" cy="12" r="1.15"/><circle cx="8.6" cy="15.4" r="1.15"/><circle cx="15.4" cy="15.4" r="1.15"/></svg>';
+var GLYPHS=['☥','𓂀','𓆣','𓋹','𓅓','𓇳','𓈖','𓊽'];
+function burst(st,kind){
+  if(RM)return;
+  var n=kind=='glyphs'?10:(kind=='swirl'?16:14);
+  for(var i=0;i<n;i++){
+    var p=document.createElement('span');
+    p.className='pt'+(kind=='glyphs'?' glyph':'')+(kind=='sand'||kind=='swirl'||kind=='dust'?' sand':'');
+    if(kind=='glyphs')p.textContent=GLYPHS[i%GLYPHS.length];
+    var a=Math.random()*Math.PI*2,d=kind=='swirl'?30+Math.random()*25:45+Math.random()*45;
+    var dx=Math.cos(a)*d,dy=Math.sin(a)*d;
+    if(kind=='swirl'){dy-=30}
+    p.style.setProperty('--dx',dx+'px');p.style.setProperty('--dy',dy+'px');
+    p.style.animationDuration=(0.7+Math.random()*0.6)+'s';
+    st.appendChild(p);
+    setTimeout(function(el){el.remove()}.bind(null,p),1400);
+  }
+}
+var g=document.getElementById('grid');
+OPTS.forEach(function(o,i){
+  var c=document.createElement('div');c.className='cell';
+  c.innerHTML='<span class="num">'+(i+1)+'</span><div class="stage '+(o.cls||'')+'">'+DICE+'</div><div class="name">'+o.n+'</div>';
+  var st=c.querySelector('.stage');
+  c.addEventListener('click',function(){
+    c.classList.remove('playing');void c.offsetWidth;c.classList.add('playing');
+    if(o.fx=='sparks')burst(st,'sparks');
+    if(o.fx=='dust')setTimeout(function(){burst(st,'sand')},950);
+    if(o.fx=='swirl'){burst(st,'swirl');setTimeout(function(){burst(st,'swirl')},400)}
+    if(o.fx=='glyphs')setTimeout(function(){burst(st,'glyphs')},600);
+  });
+  c.addEventListener('animationend',function(){c.classList.remove('playing')});
+  g.appendChild(c);
+});
+var t=document.getElementById('tht');
+t.addEventListener('click',function(){var dk=document.documentElement.classList.toggle('dk');t.textContent=dk?'الثيم الفاتح':'الثيم الغامق'});
+</script>
+</body>
+</html>
