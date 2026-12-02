@@ -1,0 +1,27 @@
+name: daily-backup
+on:
+  schedule:
+    - cron: '41 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: export public data (no secrets)
+        run: |
+          mkdir out
+          K=sb_publishable_D-8O_8tb5jj4M01mppyreg_QyCAzd0q
+          B=https://injjthjpfjevnlrmezsg.supabase.co/rest/v1
+          curl -sf "$B/published_works?select=*" -H "apikey: $K" -H "Authorization: Bearer $K" -o out/published_works.json
+          curl -sf https://museum-of-stories-audio.github.io/museum/content.json -o out/content.json
+          curl -sf https://museum-of-stories-audio.github.io/museum/texts.json -o out/texts.json
+          curl -sf https://museum-of-stories-audio.github.io/museum/app.js -o out/app.js
+          python3 -c "import json;d=json.load(open('out/published_works.json'));assert len(d)>0;print('works',len(d))"
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: museum-backup-${{ github.run_id }}
+          path: out
+          retention-days: 60
