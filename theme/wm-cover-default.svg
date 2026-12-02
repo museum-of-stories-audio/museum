@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="960" viewBox="0 0 600 960">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="75%">
+<stop offset="0%" stop-color="#2a1b0b"/>
+<stop offset="100%" stop-color="#0b0704"/>
+</radialGradient>
+</defs>
+<rect width="600" height="960" fill="url(#bg)"/>
+<g transform="translate(110,250) scale(0.7421875)">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a1"/><stop offset=".5" stop-color="#d9b04a"/><stop offset="1" stop-color="#8f6a1c"/></linearGradient>
+<radialGradient id="s" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#e2ae3c"/></radialGradient>
+<radialGradient id="bg" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#2a1b0b"/><stop offset="1" stop-color="#0b0704"/></radialGradient></defs>
+<circle cx="256" cy="256" r="250" fill="url(#bg)"/>
+<circle cx="256" cy="256" r="244" fill="none" stroke="url(#g)" stroke-width="9"/>
+<circle cx="256" cy="256" r="224" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+<g stroke="url(#g)" stroke-width="5" stroke-linecap="round"><path d="M256 126V98M200 140L186 116M312 140L326 116M154 168L132 150M358 168L380 150M120 214L94 204M392 214L418 204"/></g>
+<circle cx="256" cy="214" r="50" fill="url(#s)"/>
+<path d="M70 346L170 236L270 346Z" fill="#1a1109" stroke="url(#g)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M170 236L270 346H170Z" fill="#0f0905"/>
+<path d="M242 346L346 224L450 346Z" fill="#1a1109" stroke="url(#g)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M346 224L450 346H346Z" fill="#0f0905"/>
+<path d="M60 346H452" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+<path d="M256 372Q190 346 116 362V434Q190 418 256 444Z" fill="url(#g)"/>
+<path d="M256 372Q322 346 396 362V434Q322 418 256 444Z" fill="url(#g)" opacity=".92"/>
+<path d="M256 372V444" stroke="#0b0704" stroke-width="4"/>
+<g stroke="#0b0704" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M138 382Q190 372 240 390M138 398Q190 388 240 406M138 414Q190 404 240 422M274 390Q322 372 374 382M274 406Q322 388 374 398M274 422Q322 404 374 414"/></g>
+</g>
+<text x="300" y="790" text-anchor="middle" font-family="'Noto Kufi Arabic','Cairo','Segoe UI',sans-serif" font-weight="700" font-size="64" fill="#e6bb55">متحف الكتابة</text>
+<rect x="240" y="816" width="120" height="3" fill="#d9a842"/>
+</svg>
