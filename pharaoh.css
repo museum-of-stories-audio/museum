@@ -203,7 +203,7 @@ body.rd-nv{padding-bottom:92px!important}body.rd-nv #aofab{display:none!importan
 /* v83: هيدر: لوجو، بحث، ملف المستخدم */
 #aoh{display:flex!important;align-items:center;gap:8px;width:100%;padding-right:46px;box-sizing:border-box}
 .ao-lg{flex:0 0 36px;display:block;height:36px;line-height:0}.ao-lg img{display:block;width:36px;height:36px}
-.ao-b.ao-sr,.ao-b.ao-dc{width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:var(--cd);color:var(--ac)!important;display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none}
+.ao-b.ao-sr{width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:var(--cd);color:var(--ac)!important;display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none}
 .ao-sp{flex:1}.ao-b.ao-in{font:800 13px Cairo,sans-serif;background:var(--ac)!important;color:var(--on)!important;border:0!important;border-radius:99px;padding:0 16px;height:38px;display:flex;align-items:center;text-decoration:none}
 #aoh .ao-pf{width:38px;height:38px}
 #rdnav a.mid{flex:0 0 66px!important;height:66px!important;margin-top:-30px!important}
@@ -320,7 +320,6 @@ body{min-height:100vh;min-height:100dvh}
 .bk-nb{display:flex;flex-direction:column;min-width:0}.bk-nb small{color:var(--ac);font-size:12px;font-weight:800;margin-bottom:4px}.bk-nb b{font-size:16px;line-height:1.7}.bk-nxt i{margin-inline-start:auto;color:var(--ac);font-size:20px;font-style:normal}
 .bk-ft{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0 6px}
 
-.ao-b.ao-dc svg{width:22px;height:22px}
 .bk-bar{display:flex;align-items:center;gap:4px;padding:2px 0 12px;margin:0 0 10px;border-bottom:1px solid var(--ln)}
 .bk-bar button{background:none;border:0;color:var(--mu);display:inline-flex;align-items:center;gap:4px;padding:8px;border-radius:12px;font:600 15px Cairo,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bk-bar button:active{background:rgba(var(--rgb),.12)}
