@@ -303,7 +303,7 @@ if(h=='terms'||h=='privacy'){legalView(h);return}
 var PUB=window.PUBLISHER_ONLY!==false;
 if(h=='founder'){aoFounder();return}
 if(h=='cats'){location.replace('#/');return}
-if(!LS.getItem('wm_uid')){if(PUB&&window.REDIRECT_VISITORS===true&&window.BLOG_URL&&h!='join'&&h!='login'){location.replace(window.BLOG_URL);return}aoLogin(h=='join');return}
+if(!LS.getItem('wm_uid')){if(PUB&&window.REDIRECT_VISITORS===true&&window.BLOG_URL&&['join','login','reset','add','studio','me','post','author','u','publishers','terms','privacy'].indexOf(h)<0){location.replace(window.BLOG_URL);return}aoLogin(h=='join');return}
 if(h=='post'){location.hash='#/add';return}
 if(PUB&&h!='profile'&&h!='add'&&h!='publishers'&&!(h=='review'&&aoIsAdm())){h='profile';history.replaceState(null,'','#/profile')}
 if(h=='profile'){var ps2=location.hash.split('/')[2];if(ps2=='edit')aoProfileEdit();else if(ps2=='manage'||!window.WM_FEATURES.profiles)aoProfile();else if(ps2)upProfile(LS.getItem('wm_uid'));else pfSelf();return}
