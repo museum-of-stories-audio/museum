@@ -409,6 +409,7 @@ function mwSW(){
     window.__swState='ok';
     if(navigator.serviceWorker.controller){ mwNet(); mwEnsureCached(function(){ mwRefreshOff() }) }
     else navigator.serviceWorker.addEventListener('controllerchange',function(){ mwNet(); mwEnsureCached(function(){ mwRefreshOff() }) });
+    [1500,4000,8000].forEach(function(ms){ setTimeout(function(){ mwEnsureCached(function(){ mwRefreshOff() }) }, ms) });
   }).catch(function(e){
     window.__swState='err:'+(e&&e.name)+':'+(e&&e.message);
     mwEnsureCached(function(){ mwRefreshOff() });
