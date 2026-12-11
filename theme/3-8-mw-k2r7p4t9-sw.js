@@ -1,7 +1,7 @@
 /* متحف الكتابة — offline shell for build 8-mw-k2r7p4t9 */
 var V='mw-8k2r7p4t9-v1';
-var PAGE='./8-mw-k2r7p4t9.html';
-var SHELL=[PAGE,'./8-mw-k2r7p4t9.json','./8-mw-icon-192.png','./8-mw-icon-512.png','./8-mw-icon-180.png'];
+var PAGE='./1-8-mw-k2r7p4t9.html';
+var SHELL=[PAGE,'./2-8-mw-k2r7p4t9.json','./4-8-mw-icon-192.png','./5-8-mw-icon-512.png','./6-8-mw-icon-180.png'];
 function offPage(){
   var h='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
    +'<meta name="robots" content="noindex,nofollow"><title>متحف الكتابة — أوفلاين</title>'
