@@ -350,6 +350,7 @@ function mwMaybeIso(){ if(mwStandalone())return; if(D.isooff)return; setTimeout(
 
 function mwOffStatus(cb){
   if(!('caches' in window)) return cb('المتصفح ده مش بيدعم الحفظ بدون إنترنت');
+  if(window.__swState&&window.__swState.indexOf('err:')===0) return cb('الحفظ بدون إنترنت مش شغال في المتصفح ده');
   caches.open(MW_CACHE).then(function(c){return c.match(mwPageUrl())}).then(function(m){
     if(!m) return cb('لسه مش محفوظ');
     return m.blob().then(function(b){ cb('محفوظ ✓ ('+ar(Math.round(b.size/1024))+' كيلوبايت)') });
@@ -391,9 +392,29 @@ document.addEventListener('click',function(e){
     } else { toast('المتصفح ده ماعندهوش زر تثبيت، شوف الخطوات') }
     return }
 });
-if('serviceWorker' in navigator && (location.protocol=='https:'||location.hostname=='localhost'||location.hostname=='127.0.0.1')){
-  addEventListener('load',function(){ navigator.serviceWorker.register('3-8-mw-k2r7p4t9-sw.js').then(function(){mwNet()}).catch(function(){}) });
+function mwEnsureCached(cb){
+  if(!('caches' in window)) return cb&&cb(false);
+  var u=mwPageUrl();
+  caches.open(MW_CACHE).then(function(c){
+    return c.match(u).then(function(m){ if(m) return true;
+      return fetch(u).then(function(r){ if(!r||!r.ok) return false; return c.put(u,r.clone()).then(function(){return true}) }).catch(function(){return false}) });
+  }).then(function(ok){ cb&&cb(ok) }).catch(function(){ cb&&cb(false) });
 }
+function mwRefreshOff(){ var e=document.getElementById('offst'); if(e) mwOffStatus(function(t){ e.textContent=t }) }
+function mwSW(){
+  window.__swState='start';
+  if(!('serviceWorker' in navigator)){ window.__swState='nosw'; return }
+  if(!(location.protocol=='https:'||location.hostname=='localhost'||location.hostname=='127.0.0.1')){ window.__swState='insecure'; return }
+  navigator.serviceWorker.register('3-8-mw-k2r7p4t9-sw.js').then(function(){
+    window.__swState='ok';
+    if(navigator.serviceWorker.controller){ mwNet(); mwEnsureCached(function(){ mwRefreshOff() }) }
+    else navigator.serviceWorker.addEventListener('controllerchange',function(){ mwNet(); mwEnsureCached(function(){ mwRefreshOff() }) });
+  }).catch(function(e){
+    window.__swState='err:'+(e&&e.name)+':'+(e&&e.message);
+    mwEnsureCached(function(){ mwRefreshOff() });
+  });
+}
+mwSW();
 
 addEventListener('hashchange',route);route();mwNet();mwMaybeIso();
 </script></body></html>
