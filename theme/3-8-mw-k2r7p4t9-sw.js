@@ -1,5 +1,5 @@
 /* متحف الكتابة — offline shell for build 8-mw-k2r7p4t9 */
-var V='mw-8k2r7p4t9-v1';
+var V='mw-8k2r7p4t9-v2';
 var PAGE='./1-8-mw-k2r7p4t9.html';
 var SHELL=[PAGE,'./2-8-mw-k2r7p4t9.json','./4-8-mw-icon-192.png','./5-8-mw-icon-512.png','./6-8-mw-icon-180.png'];
 function offPage(){
@@ -18,7 +18,7 @@ self.addEventListener('install',function(e){
 });
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){
-    return Promise.all(ks.filter(function(k){return k.indexOf('mw-8k2r7p4t9')===0&&k!==V}).map(function(k){return caches.delete(k)}));
+    return Promise.all(ks.filter(function(k){return k.indexOf('mw-')===0&&k!==V}).map(function(k){return caches.delete(k)}));
   }).then(function(){return self.clients.claim()}));
 });
 self.addEventListener('fetch',function(e){
