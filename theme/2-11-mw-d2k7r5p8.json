@@ -1,0 +1,20 @@
+{
+  "id": "./1-11-mw-d2k7r5p8.html",
+  "name": "متحف الكتابة",
+  "short_name": "المتحف",
+  "description": "حكايات عربية تُكتب هنا وتُقرأ بهدوء، بلا زحمة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./1-11-mw-d2k7r5p8.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0b",
+  "theme_color": "#0b0b0b",
+  "categories": ["books", "entertainment"],
+  "icons": [
+    {"src": "./4-8-mw-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./5-8-mw-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./5-8-mw-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
